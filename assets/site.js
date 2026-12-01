@@ -168,6 +168,7 @@ document.querySelectorAll('[data-publication-browser]').forEach(browser => {
   function applyFilters() {
     let count = 0;
     let visibleCount = 0;
+    const ongoingFilter = ['submitted', 'writing', 'preparing'].includes(filter);
     browser.querySelectorAll('.publication').forEach(paper => {
       paper.hidden = !matchesFilter(paper);
       if (!paper.hidden) {
@@ -178,7 +179,8 @@ document.querySelectorAll('[data-publication-browser]').forEach(browser => {
     browser.querySelectorAll('.publication-group').forEach(group => {
       const visible = [...group.querySelectorAll('.publication')].filter(paper => !paper.hidden);
       group.hidden = visible.length === 0;
-      group.querySelector('[data-year-count]').textContent = `${visible.length} ${visible.length === 1 ? 'paper' : 'papers'}`;
+      const yearCount = ongoingFilter ? visible.length : visible.filter(paper => paper.dataset.ongoing !== 'true').length;
+      group.querySelector('[data-year-count]').textContent = `${yearCount} ${ongoingFilter ? filter : 'accepted'} ${yearCount === 1 ? 'paper' : 'papers'}`;
     });
     const category = filter === 'all' ? '' : `${filter} `;
     browser.querySelector('.archive-count').textContent = filter === 'submitted' ? `Submission · ${visibleCount} paper${visibleCount === 1 ? '' : 's'}` : filter === 'writing' || filter === 'preparing' ? 'Manuscripts in preparation' : `${count} accepted ${category}paper${count === 1 ? '' : 's'}`;
@@ -195,7 +197,9 @@ document.querySelectorAll('[data-publication-browser]').forEach(browser => {
     if (filter !== 'all') browser.querySelectorAll('.publication-group:not([hidden])').forEach(group => { group.open = true; });
   }));
   function revealHashTarget() {
-    const target = document.getElementById(location.hash.slice(1)) || (location.hash === '#year-2027' && document.getElementById('submission'));
+    const hash = location.hash.slice(1);
+    const previousGroupStatus = { submission: 'submitted', writing: 'writing', preparing: 'preparing' }[hash];
+    const target = document.getElementById(hash) || (previousGroupStatus && browser.querySelector(`.publication[data-status="${previousGroupStatus}"]`));
     if (!target || !browser.contains(target)) return;
     const group = target.closest('.publication-group');
     const paper = target.closest('.publication') || (group?.hidden ? group.querySelector('.publication') : null);

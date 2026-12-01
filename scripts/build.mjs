@@ -208,24 +208,20 @@ function manuscriptPublication(p) {
       ${p.topic ? '<p class="research-topic-label">Research topic</p>' : ''}
       <h3 class="pub-title">${esc(p.topic || 'Accepted paper')}</h3>
       <div class="pub-authors">${authors(p, true)}</div>
-      ${p.venue ? `<div class="pub-venue-full">${venueLineMarkup(p)}</div>` : ''}
+      ${p.venue ? `<div class="pub-venue-full">${venueLineMarkup(p)}${p.reviewStage ? ` <strong>(${esc(p.reviewStage)})</strong>` : ''}</div>` : ''}
       <div class="publication-links">${paperButton(p)}<button class="project-link" type="button" disabled title="Project is not yet available">Project</button><button class="cite-copy" type="button" disabled title="Citation is not yet available">Citation</button></div>
     </div>
   </article>`;
 }
 
 function publicationGroups() {
-  const groups = [
-    { id: 'submission', label: 'Submission', items: ongoing.filter(p => p.status === 'Submitted') },
-    { id: 'writing', label: 'Writing', items: ongoing.filter(p => p.status === 'Writing') },
-    { id: 'preparing', label: 'Preparing', items: ongoing.filter(p => p.status === 'Preparing') },
-    ...[...new Set(acceptedPapers.map(p => p.year))].map(year => ({
-      id: `year-${year}`, label: year, items: acceptedPapers.filter(p => p.year === year), open: true
-    }))
-  ];
-  return groups.filter(group => group.items.length).map(({ id, label, items, open }) =>
-    `<details class="publication-group" id="${id}"${open ? ' open' : ''}><summary><h2 class="pub-category">${label} <span class="pub-category-count" data-year-count>${items.length} ${items.length === 1 ? 'paper' : 'papers'}</span></h2></summary><div class="publication-grid">${items.map(p => publication(p)).join('\n')}</div></details>`
-  ).join('\n');
+  const publications = [...acceptedPapers, ...ongoing];
+  const years = [...new Set(publications.map(p => p.year))].sort((a, b) => b - a);
+  return years.map(year => {
+    const items = publications.filter(p => p.year === year);
+    const acceptedCount = items.filter(p => !p.ongoing).length;
+    return `<details class="publication-group" id="year-${year}" open><summary><h2 class="pub-category">${year} <span class="pub-category-count" data-year-count>${acceptedCount} accepted ${acceptedCount === 1 ? 'paper' : 'papers'}</span></h2></summary><div class="publication-grid">${items.map(p => publication(p)).join('\n')}</div></details>`;
+  }).join('\n');
 }
 
 function publicationFilters() {
@@ -336,7 +332,7 @@ function publicationVenues() {
     ['Conferences', ["ACM UIST'26", "IEEE VR'27", "IEEE ISMAR'26", "IEEE WHC'23", "EuroHaptics'24"]]
   ];
   return groups.map(([label, venues]) => {
-    const links = venues.map(key => external(researchUpdates.venueLinks[key], esc(key), 'news-venue'));
+    const links = venues.map(key => external(researchUpdates.venueLinks[key], esc(key.replace(/'\d{2}$/, '')), 'news-venue'));
     return `<div><dt>${label}</dt><dd>${links.join(' · ')}</dd></div>`;
   }).join('');
 }
