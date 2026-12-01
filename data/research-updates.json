@@ -1,5 +1,10 @@
 {
   "paperDates": {
+    "W1": {
+      "date": "2026-12",
+      "label": "Dec 2026",
+      "kind": "Accepted"
+    },
     "C4": {
       "date": "2026-11-01",
       "label": "Nov 1, 2026",
@@ -92,6 +97,7 @@
     }
   ],
   "venueLinks": {
+    "IEEE VR'27": "https://ieeevr.org/2027/",
     "ACM UIST'26": "https://uist.acm.org/2026/",
     "IEEE TVCG": "https://ieeexplore.ieee.org/xpl/aboutJournal.jsp?punumber=2945",
     "IEEE ToH": "https://ieeexplore.ieee.org/xpl/aboutJournal.jsp?punumber=4543165",

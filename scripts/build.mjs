@@ -17,9 +17,18 @@ const papers = JSON.parse(await readFile(new URL('data/publications.json', root)
 const researchUpdates = JSON.parse(await readFile(new URL('data/research-updates.json', root), 'utf8'));
 const paperDate = p => researchUpdates.paperDates[p.id]?.date || String(p.year);
 papers.sort((a, b) => b.year - a.year || paperDate(b).localeCompare(paperDate(a)));
-const ongoing = JSON.parse(await readFile(new URL('data/ongoing.json', root), 'utf8')).map(p => ({ ...p, ongoing: true }));
+const manuscripts = JSON.parse(await readFile(new URL('data/ongoing.json', root), 'utf8')).map(p => ({ ...p, ongoing: p.status !== 'Accepted' }));
+const ongoing = manuscripts.filter(p => p.ongoing);
+const acceptedPapers = [...papers, ...manuscripts.filter(p => !p.ongoing)]
+  .sort((a, b) => b.year - a.year || paperDate(b).localeCompare(paperDate(a)));
 const submittedCount = ongoing.filter(p => p.status === 'Submitted').length;
 const writingCount = ongoing.filter(p => p.status === 'Writing').length;
+const preparingCount = ongoing.filter(p => p.status === 'Preparing').length;
+const ongoingCounts = [
+  submittedCount ? `${submittedCount} submission${submittedCount === 1 ? '' : 's'}` : '',
+  preparingCount ? `${preparingCount} preparing` : '',
+  writingCount ? `${writingCount} writing` : ''
+].filter(Boolean).join(' · ');
 const publisherBibtex = new Map(await Promise.all(papers.filter(p => p.bibtexFile).map(async p => [p.slug, (await readFile(new URL(p.bibtexFile, root), 'utf8')).trim()])));
 const isFirstAuthor = p => p.firstAuthor ?? (p.authors[0] === 'Junwoo Kim' || p.equalContribution?.includes('Junwoo Kim'));
 const release = 'https://github.com/junwooweb/junwooweb.github.io/releases/download/images/';
@@ -48,6 +57,7 @@ const portraitGallery = `<div class="profile-gallery" data-profile-gallery role=
   ${portraitControls()}
 </div>`;
 const venueLabel = p => {
+  if (!p.venueShort && !p.venueDisplay) return '';
   const year = String(p.year).slice(-2);
   const name = p.venueDisplay || p.venueShort;
   return p.type === 'conference' ? `${name}'${year}` : name;
@@ -166,7 +176,7 @@ function projectVideo(p) {
 }
 
 function publication(p, base = '') {
-  if (p.ongoing) return ongoingPublication(p);
+  if (!p.slug) return manuscriptPublication(p);
   const project = `${base}projects/${p.slug}/`;
   const titleLink = `<a href="${project}">${esc(p.title)}</a>`;
   return `<article class="pub-item publication" id="${p.id.toLowerCase()}" data-type="${p.type}" data-first-author="${Boolean(isFirstAuthor(p))}">
@@ -183,20 +193,22 @@ function publication(p, base = '') {
   </article>`;
 }
 
-function ongoingPublication(p) {
+function manuscriptPublication(p) {
   const submitted = p.status === 'Submitted';
-  return `<article class="pub-item publication ongoing-publication" id="${p.id.toLowerCase()}" data-type="${p.type}" data-first-author="${isFirstAuthor(p)}" data-ongoing="true" data-status="${p.status.toLowerCase()}">
-    <div class="pub-thumb manuscript-placeholder ${submitted ? 'submitted' : 'writing'}">
-      <span class="material-symbols-outlined" aria-hidden="true">${submitted ? 'description' : 'edit_note'}</span>
+  const accepted = p.status === 'Accepted';
+  const description = accepted ? 'Manuscript accepted' : submitted ? 'Manuscript submitted' : 'Manuscript in preparation';
+  return `<article class="pub-item publication ongoing-publication" id="${p.id.toLowerCase()}" data-type="${p.type}" data-first-author="${isFirstAuthor(p)}" data-ongoing="${p.ongoing}" data-status="${p.status.toLowerCase()}">
+    <div class="pub-thumb manuscript-placeholder ${p.status.toLowerCase()}">
+      <span class="material-symbols-outlined" aria-hidden="true">${accepted ? 'check_circle' : submitted ? 'description' : 'edit_note'}</span>
       <strong>${esc(statusLabel(p))}</strong>
-      <span>${submitted ? 'Manuscript submitted' : 'Manuscript in preparation'}</span>
+      <span>${description}</span>
     </div>
     <div class="pub-main">
-      <div class="pub-venue"><span class="pub-venue-labels">${venueBadge(p)}${submitted ? '' : statusBadge(p)}</span>${researchKeywords(p)}</div>
-      <p class="research-topic-label">Research topic</p>
-      <h3 class="pub-title">${esc(p.topic)}</h3>
+      <div class="pub-venue"><span class="pub-venue-labels">${p.venue ? venueBadge(p) : ''}${submitted ? '' : statusBadge(p)}</span>${researchKeywords(p)}</div>
+      ${p.topic ? '<p class="research-topic-label">Research topic</p>' : ''}
+      <h3 class="pub-title">${esc(p.topic || 'Accepted paper')}</h3>
       <div class="pub-authors">${authors(p, true)}</div>
-      <div class="pub-venue-full">${venueLineMarkup(p)}</div>
+      ${p.venue ? `<div class="pub-venue-full">${venueLineMarkup(p)}</div>` : ''}
       <div class="publication-links">${paperButton(p)}<button class="project-link" type="button" disabled title="Project is not yet available">Project</button><button class="cite-copy" type="button" disabled title="Citation is not yet available">Citation</button></div>
     </div>
   </article>`;
@@ -206,8 +218,9 @@ function publicationGroups() {
   const groups = [
     { id: 'submission', label: 'Submission', items: ongoing.filter(p => p.status === 'Submitted') },
     { id: 'writing', label: 'Writing', items: ongoing.filter(p => p.status === 'Writing') },
-    ...[...new Set(papers.map(p => p.year))].map(year => ({
-      id: `year-${year}`, label: year, items: papers.filter(p => p.year === year), open: true
+    { id: 'preparing', label: 'Preparing', items: ongoing.filter(p => p.status === 'Preparing') },
+    ...[...new Set(acceptedPapers.map(p => p.year))].map(year => ({
+      id: `year-${year}`, label: year, items: acceptedPapers.filter(p => p.year === year), open: true
     }))
   ];
   return groups.filter(group => group.items.length).map(({ id, label, items, open }) =>
@@ -219,25 +232,27 @@ function publicationFilters() {
   return `<div class="archive-toolbar">
     <div class="filter-controls js-only" hidden>
       <div class="filter-group" role="group" aria-label="Publication category">
-        <button type="button" data-filter="all" aria-pressed="true">All <span>${papers.length}</span></button>
-        <button type="button" data-filter="journal" aria-pressed="false">Journal <span>${papers.filter(p => p.type === 'journal').length}</span></button>
-        <button type="button" data-filter="conference" aria-pressed="false">Conference <span>${papers.filter(p => p.type === 'conference').length}</span></button>
-        <button type="button" data-filter="first-author" aria-pressed="false">1st Author <span>${papers.filter(isFirstAuthor).length}</span></button>
+        <button type="button" data-filter="all" aria-pressed="true">All <span>${acceptedPapers.length}</span></button>
+        <button type="button" data-filter="journal" aria-pressed="false">Journal <span>${acceptedPapers.filter(p => p.type === 'journal').length}</span></button>
+        <button type="button" data-filter="conference" aria-pressed="false">Conference <span>${acceptedPapers.filter(p => p.type === 'conference').length}</span></button>
+        <button type="button" data-filter="first-author" aria-pressed="false">1st Author <span>${acceptedPapers.filter(isFirstAuthor).length}</span></button>
       </div>
     </div>
-    <div class="archive-tools"><p class="archive-count" role="status" aria-live="polite">${papers.length} accepted papers</p><p class="archive-submitted-count">${submittedCount} submitted papers</p></div>
+    <div class="archive-tools"><p class="archive-count" role="status" aria-live="polite">${acceptedPapers.length} accepted papers</p><p class="archive-submitted-count">${submittedCount} submitted paper${submittedCount === 1 ? '' : 's'}</p></div>
   </div><div class="filter-group secondary-filters js-only" role="group" aria-label="Ongoing research status" hidden>
     <button type="button" data-filter="submitted" aria-pressed="false">Submission <span>${submittedCount}</span></button>
     ${writingCount ? `<button type="button" data-filter="writing" aria-pressed="false">Writing <span>${writingCount}</span></button>` : ''}
+    ${preparingCount ? `<button type="button" data-filter="preparing" aria-pressed="false">Preparing <span>${preparingCount}</span></button>` : ''}
   </div><p class="publication-empty" role="status" hidden>No papers in this category.</p>`;
 }
 
 function paperUpdate(p) {
   const venue = venueLabel(p);
   const dateInfo = researchUpdates.paperDates[p.id];
-  const summary = p.ongoing
-    ? `Submitted to ${venue}`
-    : `“${p.title}” was accepted ${p.type === 'conference' ? 'to' : 'for publication in'} ${venue}.`;
+  const ongoingSummary = p.status === 'Submitted' ? `Submitted to ${venue}` : p.status;
+  const summary = p.newsSummary || (p.ongoing
+    ? ongoingSummary
+    : `“${p.title}” was accepted ${p.type === 'conference' ? 'to' : 'for publication in'} ${venue}.`);
   return {
     ...dateInfo,
     dateLink: dateInfo?.linkToPaper === false ? null : p.paper || (p.doi ? `https://doi.org/${p.doi}` : null),
@@ -318,7 +333,7 @@ function researchUpdateList(updates, { timeline = false } = {}) {
 function publicationVenues() {
   const groups = [
     ['Journals', ['IEEE TVCG', 'IEEE ToH']],
-    ['Conferences', ["ACM UIST'26", "IEEE ISMAR'26", "IEEE WHC'23", "EuroHaptics'24"]]
+    ['Conferences', ["ACM UIST'26", "IEEE VR'27", "IEEE ISMAR'26", "IEEE WHC'23", "EuroHaptics'24"]]
   ];
   return groups.map(([label, venues]) => {
     const links = venues.map(key => external(researchUpdates.venueLinks[key], esc(key), 'news-venue'));
@@ -331,14 +346,14 @@ function researchTimeline() {
     ...entry, category: 'Travel Support', type: 'travel',
     summary: `I received BK21 travel support${entry.amountKRW == null ? '' : ` (KRW ${entry.amountKRW.toLocaleString('en-US')})`} from POSTECH to attend an international conference abroad.`
   }));
-  const updates = [...travel, ...papers.map(paperUpdate), ...researchUpdates.awards.map(a => ({ ...a, category: 'Award' })), ...researchUpdates.patents.map(p => ({ ...p, category: 'Patent' }))]
+  const updates = [...travel, ...acceptedPapers.map(paperUpdate), ...researchUpdates.awards.map(a => ({ ...a, category: 'Award' })), ...researchUpdates.patents.map(p => ({ ...p, category: 'Patent' }))]
     // ISO dates sort newest first, with partial dates after dated entries in the same period.
     .sort((a, b) => String(b.date || b.year || '').localeCompare(String(a.date || a.year || '')));
   return researchUpdateList(updates, { timeline: true });
 }
 
 function ongoingWork() {
-  return researchUpdateList(ongoing.filter(p => p.status === 'Submitted').map(paperUpdate));
+  return researchUpdateList(ongoing.map(paperUpdate));
 }
 
 function layout({ title, description, content, base = '', page = '', active = 'home', metadata = '' }) {
@@ -378,12 +393,12 @@ function layout({ title, description, content, base = '', page = '', active = 'h
 }
 
 const homeTemplate = await readFile(new URL('templates/home.html', root), 'utf8');
-const firstAuthorCount = papers.filter(isFirstAuthor).length;
+const firstAuthorCount = acceptedPapers.filter(isFirstAuthor).length;
 const patentRegions = Object.entries({ KR: 'KOREA', US: 'USA', CN: 'CHINA' }).map(([code, label]) => {
   const count = researchUpdates.patents.filter(patent => patent.jurisdictions.includes(code)).length;
   return `<span><span class="country-badge">${label}</span> <strong>${count}</strong></span>`;
 }).join('');
-const home = homeTemplate.replace('{{SCHOLAR_PROFILE}}', esc(scholarProfile)).replace('{{PROFILE_GALLERY}}', portraitGallery).replace('{{PROFILE_PHOTO}}', esc(portraits[0])).replace('{{PORTRAIT_CONTROLS}}', portraitControls()).replace('{{ONGOING_WORK}}', ongoingWork()).replace('{{PUBLICATION_VENUES}}', publicationVenues()).replace('{{RESEARCH_UPDATES}}', researchTimeline()).replace('{{PUBLICATIONS}}', publicationGroups()).replace('{{PUBLICATION_FILTERS}}', publicationFilters()).replace('{{PAPER_COUNT}}', papers.length).replaceAll('{{SUBMITTED_COUNT}}', submittedCount).replace('{{FIRST_AUTHOR_COUNT}}', firstAuthorCount).replace('{{CO_AUTHOR_COUNT}}', papers.length - firstAuthorCount).replace('{{PATENT_REGIONS}}', patentRegions).replace('{{PATENT_COUNT}}', researchUpdates.patents.length).replace('{{YEAR}}', new Date().getFullYear());
+const home = homeTemplate.replace('{{SCHOLAR_PROFILE}}', esc(scholarProfile)).replace('{{PROFILE_GALLERY}}', portraitGallery).replace('{{PROFILE_PHOTO}}', esc(portraits[0])).replace('{{PORTRAIT_CONTROLS}}', portraitControls()).replace('{{ONGOING_WORK}}', ongoingWork()).replace('{{ONGOING_COUNTS}}', ongoingCounts).replace('{{PUBLICATION_VENUES}}', publicationVenues()).replace('{{RESEARCH_UPDATES}}', researchTimeline()).replace('{{PUBLICATIONS}}', publicationGroups()).replace('{{PUBLICATION_FILTERS}}', publicationFilters()).replace('{{PAPER_COUNT}}', acceptedPapers.length).replaceAll('{{SUBMITTED_COUNT}}', submittedCount).replace('{{FIRST_AUTHOR_COUNT}}', firstAuthorCount).replace('{{CO_AUTHOR_COUNT}}', acceptedPapers.length - firstAuthorCount).replace('{{PATENT_REGIONS}}', patentRegions).replace('{{PATENT_COUNT}}', researchUpdates.patents.length).replace('{{YEAR}}', new Date().getFullYear());
 await writePage(new URL('index.html', root), home.replace(/[ \t]+$/gm, ''));
 
 const archive = home.replace(/<title>.*?<\/title>/, '<title>Publications | Junwoo Kim</title>')

@@ -3,13 +3,13 @@
     "id": "W1",
     "year": 2027,
     "type": "conference",
-    "topic": "General Egocentric Direction",
+    "newsSummary": "1 paper accepted",
     "researchKeywords": ["Perception", "Haptic Rendering", "VR"],
     "authors": ["Anonymous"],
     "firstAuthor": true,
     "venue": "IEEE Conference on Virtual Reality and 3D User Interfaces",
     "venueShort": "IEEE VR",
-    "status": "Submitted"
+    "status": "Accepted"
   },
   {
     "id": "W2",
@@ -19,9 +19,7 @@
     "researchKeywords": ["System", "Haptic Rendering", "VR"],
     "authors": ["Anonymous"],
     "firstAuthor": false,
-    "venue": "IEEE Conference on Virtual Reality and 3D User Interfaces",
-    "venueShort": "IEEE VR",
-    "status": "Submitted"
+    "status": "Preparing"
   },
   {
     "id": "W3",
