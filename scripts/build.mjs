@@ -284,6 +284,11 @@ function updateMessage(update) {
     const venueText = url ? external(url, esc(venue), 'news-venue') : esc(venue);
     return `The ${update.type === 'conference' ? 'conference' : 'journal'} paper ${titleLink} was ${accepted} ${venueText}.`;
   }
+  if (update.category === 'Paper' && url && summary.includes(venue)) {
+    const at = summary.indexOf(venue);
+    const messageLink = `<a class="research-update-link" href="#${esc(id.toLowerCase())}">${esc(summary.slice(0, at))}</a>`;
+    return `${messageLink}${external(url, esc(venue), 'news-venue')}${esc(summary.slice(at + venue.length))}`;
+  }
   if (url && update.category === 'Award' && summary.includes(venue)) {
     const at = summary.lastIndexOf(venue);
     const prefix = summary.slice(0, at);
