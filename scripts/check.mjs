@@ -12,7 +12,7 @@ const pages = new Map();
 for (const file of files) {
   const path = join(root, file);
   const html = (await readFile(path, 'utf8')).replace(/<!--[\s\S]*?-->/g, '');
-  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   if (ids.length !== new Set(ids).size) errors.push(`Duplicate id in ${file}`);
   if ((html.match(/<h1[ >]/g) || []).length !== 1) errors.push(`Expected one h1 in ${file}`);
   if (html.includes('Jungeun') || /\{\{[A-Z_]+\}\}/.test(html)) errors.push(`Leftover template in ${file}`);

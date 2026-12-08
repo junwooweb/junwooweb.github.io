@@ -24,7 +24,9 @@ const acceptedPapers = [...papers, ...manuscripts.filter(p => !p.ongoing)]
 const submittedCount = ongoing.filter(p => p.status === 'Submitted').length;
 const writingCount = ongoing.filter(p => p.status === 'Writing').length;
 const preparingCount = ongoing.filter(p => p.status === 'Preparing').length;
+const conditionallyAcceptedCount = manuscripts.filter(p => p.reviewStage === 'Conditionally accepted').length;
 const ongoingCounts = [
+  conditionallyAcceptedCount ? `${conditionallyAcceptedCount} conditionally accepted` : '',
   submittedCount ? `${submittedCount} submission${submittedCount === 1 ? '' : 's'}` : '',
   preparingCount ? `${preparingCount} preparing` : '',
   writingCount ? `${writingCount} writing` : ''
@@ -354,7 +356,7 @@ function researchTimeline() {
 }
 
 function ongoingWork() {
-  return researchUpdateList(ongoing.map(paperUpdate));
+  return researchUpdateList(manuscripts.filter(p => p.ongoing || p.reviewStage).map(paperUpdate));
 }
 
 function layout({ title, description, content, base = '', page = '', active = 'home', metadata = '' }) {
