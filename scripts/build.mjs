@@ -318,8 +318,12 @@ function updateMessage(update) {
   return update.category !== 'Paper' ? esc(summary) : `<a class="research-update-link" href="#${id.toLowerCase()}">${esc(summary)}</a>`;
 }
 
+const timelineDate = update => String(update.date || update.year || '');
+
 function researchUpdateList(updates, { timeline = false } = {}) {
-  return `<ol class="research-updates-list">${updates.map(update => {
+  return `<ol class="research-updates-list">${updates.map((update, index) => {
+    const startsYear = timeline && index > 0 &&
+      timelineDate(update).slice(0, 4) !== timelineDate(updates[index - 1]).slice(0, 4);
     const date = timeline && update.date
       ? `<time class="research-update-date" datetime="${esc(update.date)}">${esc(update.date.slice(0, 7).replace('-', '.'))}</time>`
       : '';
@@ -333,7 +337,7 @@ function researchUpdateList(updates, { timeline = false } = {}) {
       ? `<span class="research-update-role" title="${update.firstAuthor ? 'First author' : 'Co-author'}">${update.firstAuthor ? '1st' : 'Co'}</span> `
       : '';
     const typeLabel = { conference: 'Conference', journal: 'Journal', award: 'Recognition', patent: 'Application' }[type];
-    return `<li class="research-update" data-update-id="${esc(update.id)}" data-update-category="${update.category.toLowerCase()}" data-update-type="${type}" data-first-author="${Boolean(update.firstAuthor)}">
+    return `<li class="research-update${startsYear ? ' year-start' : ''}" data-update-id="${esc(update.id)}" data-update-category="${update.category.toLowerCase()}" data-update-type="${type}" data-first-author="${Boolean(update.firstAuthor)}">
       ${date}
       <div class="research-update-category">
         <span>${timeline && update.type === 'travel' ? 'Support' : update.category}</span>${timeline ? roleBadge : ''}${typeLabel && !timeline ? `<small>${typeLabel}</small>` : ''}
@@ -364,7 +368,7 @@ function researchTimeline() {
   }));
   const updates = [...travel, ...acceptedPapers.map(paperUpdate), ...researchUpdates.awards.map(a => ({ ...a, category: 'Award' })), ...researchUpdates.patents.map(p => ({ ...p, category: 'Patent' }))]
     // ISO dates sort newest first, with partial dates after dated entries in the same period.
-    .sort((a, b) => String(b.date || b.year || '').localeCompare(String(a.date || a.year || '')));
+    .sort((a, b) => timelineDate(b).localeCompare(timelineDate(a)));
   return researchUpdateList(updates, { timeline: true });
 }
 
