@@ -80,7 +80,7 @@ const publicationContext = p => [
   p.acceptanceRate ? `<p class="publication-acceptance">${acceptanceRateMarkup(p)}</p>` : ''
 ].join('');
 const statusLabel = p => p.status === 'Submitted' ? 'Submission' : p.status;
-const statusBadge = p => p.status && p.status !== 'Accepted' ? ` <span class="publication-status" data-status="${esc(p.status)}">${esc(statusLabel(p))}</span>` : '';
+const statusBadge = p => p.status && (p.slug || p.status !== 'Accepted') ? ` <span class="publication-status" data-status="${esc(p.status)}">${esc(statusLabel(p))}</span>` : '';
 const researchKeywords = p => p.researchKeywords?.length
   ? `<ul class="pub-keywords" aria-label="Research fields and technologies">${p.researchKeywords.map(keyword => `<li>#${esc(keyword)}</li>`).join('')}</ul>`
   : '';
@@ -91,11 +91,17 @@ function authors(p, linkScholar = false) {
   return p.authors.map(name => {
     let label = esc(name);
     if (name === 'Junwoo Kim') label = linkScholar ? external(scholarProfile, label, 'me') : `<strong>${label}</strong>`;
-    const marker = p.equalContribution?.includes(name) ? '<sup class="contribution-marker">*</sup>' : '';
-    return label + marker;
+    if (p.equalContribution?.includes(name)) label += '<sup class="contribution-marker">*</sup>';
+    if (p.correspondingAuthors?.includes(name)) label += '<sup class="contribution-marker">†</sup>';
+    return label;
   }).join(', ');
 }
-const contributionNote = p => p.equalContribution ? ' <span class="equal-note">(<b>*</b> Equal contribution)</span>' : '';
+function contributionNote(p) {
+  const notes = [];
+  if (p.equalContribution?.length) notes.push('<b>*</b> Equal contribution');
+  if (p.correspondingAuthors?.length) notes.push(`<b>†</b> Corresponding author${p.correspondingAuthors.length > 1 ? 's' : ''}`);
+  return notes.map(note => ` <span class="equal-note">(${note})</span>`).join('');
+}
 
 function bibtex(p) {
   if (publisherBibtex.has(p.slug)) {
@@ -131,6 +137,7 @@ function copyButton(p, label = 'Copy BibTeX', cls = 'button small', suffix = '')
 function citation(p) {
   const full = bibtex(p);
   const abbreviation = p.type === 'journal' && {
+    'Extreme Mechanics Letters': 'Extreme Mech. Lett.',
     'IEEE Transactions on Haptics': 'IEEE Trans. Haptics',
     'IEEE Transactions on Visualization and Computer Graphics': 'IEEE Trans. Vis. Comput. Graph.'
   }[p.venue];
@@ -181,9 +188,10 @@ function projectVideo(p) {
 function publication(p, base = '') {
   if (!p.slug) return manuscriptPublication(p);
   const project = `${base}projects/${p.slug}/`;
+  const previousAnchor = p.previousId ? ` id="${esc(p.previousId.toLowerCase())}"` : '';
   const titleLink = `<a href="${project}">${esc(p.title)}</a>`;
   return `<article class="pub-item publication" id="${p.id.toLowerCase()}" data-type="${p.type}" data-first-author="${Boolean(isFirstAuthor(p))}">
-    <a class="pub-thumb project-thumb" href="${project}" title="View Project" aria-label="Project: ${esc(p.title)}"><img src="${esc(imageUrl(p, base))}" alt="${esc(p.imageAlt)}" loading="lazy" width="${p.imageWidth || 560}" height="${p.imageHeight || 360}"></a>
+    <a class="pub-thumb project-thumb"${previousAnchor} href="${project}" title="View Project" aria-label="Project: ${esc(p.title)}"><img src="${esc(imageUrl(p, base))}" alt="${esc(p.imageAlt)}" loading="lazy" width="${p.imageWidth || 560}" height="${p.imageHeight || 360}"></a>
     <div class="pub-main">
       <div class="pub-venue"><span class="pub-venue-labels">${venueBadge(p)}${statusBadge(p)}</span>${researchKeywords(p)}</div>
       <h3 class="pub-title"><span class="pub-badge${p.type === 'conference' ? ' conf' : ''}">${p.id}</span>${titleLink}</h3>
@@ -426,15 +434,16 @@ for (const p of papers) {
   const content = `<a class="back-link" href="${base}publications.html#${p.id.toLowerCase()}">All publications</a>
   <header class="project-header"><p class="eyebrow">${venueBadge(p)} <span class="paper-id">${p.id}</span>${statusBadge(p)}</p><h1>${esc(p.title)}</h1><p class="project-authors">${authors(p)}${contributionNote(p)}</p><p class="project-venue">${publicationDetails}</p>${researchKeywords(p)}<div class="project-actions">${paperButton(p, 'button paper-link')}${p.youtubeId ? '<a class="button video-link" href="#video">Watch video</a>' : ''}<a class="button citation-link" href="#citation">Citation details</a></div></header>
   <figure class="project-figure"><img src="${esc(imageUrl(p, base))}" alt="${esc(p.imageAlt)}" width="${p.imageWidth || 1100}" height="${p.imageHeight || 620}"><figcaption>${esc(p.imageAlt)}.</figcaption></figure>
-  <div class="project-content"><section class="project-section"><h2>Abstract</h2><p>${esc(p.abstract)}</p></section>
+  <div class="project-content">${p.abstract ? `<section class="project-section"><h2>Abstract</h2><p>${esc(p.abstract)}</p></section>` : ''}
   ${p.youtubeId ? projectVideo(p) : ''}
-  <section class="project-section"><h2>Results &amp; Discussion</h2><p>${esc(p.results)}</p></section>
+  ${p.results ? `<section class="project-section"><h2>Results &amp; Discussion</h2><p>${esc(p.results)}</p></section>` : ''}
   <section class="project-section" id="citation"><div class="section-heading"><h2>Citation</h2><span class="muted">Publication details &amp; BibTeX</span></div>${bibliographicDetails(p)}${citation(p)}</section>
   ${related.length ? `<section class="project-section related"><h2>Related research</h2>${related.map(other => `<a href="../${other.slug}/"><span>${esc(venueLabel(other))}</span>${esc(other.title)}</a>`).join('')}</section>` : ''}
   </div>`;
   const dir = new URL(`projects/${p.slug}/`, root);
   await mkdir(dir, { recursive:true });
-  const metadata = `<meta name="citation_title" content="${esc(p.title)}">${p.authors.map(a => `<meta name="citation_author" content="${esc(a)}">`).join('')}<meta name="citation_publication_date" content="${onlinePublication(p)?.date || p.citationYear || p.year}">${p.doi ? `<meta name="citation_doi" content="${p.doi}">` : ''}`;
+  const publishedDate = p.status === 'Accepted' ? '' : onlinePublication(p)?.date || p.citationYear || p.year;
+  const metadata = `<meta name="citation_title" content="${esc(p.title)}">${p.authors.map(a => `<meta name="citation_author" content="${esc(a)}">`).join('')}${publishedDate ? `<meta name="citation_publication_date" content="${publishedDate}">` : ''}${p.doi ? `<meta name="citation_doi" content="${p.doi}">` : ''}`;
   await writePage(new URL('index.html', dir), layout({title:`${p.title} | Junwoo Kim`,description:p.summary,content,base,page:`projects/${p.slug}/`,active:'publications',metadata}));
   await writeFile(new URL(`citations/${p.slug}.bib`, root), `${bibtex(p)}\n`);
 }

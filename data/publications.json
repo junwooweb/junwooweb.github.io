@@ -1,5 +1,27 @@
 [
   {
+    "id": "J4",
+    "previousId": "W3",
+    "slug": "tactile-roughness",
+    "year": 2026,
+    "type": "journal",
+    "status": "Accepted",
+    "title": "Full-field mechanics of finger–surface interactions underlying tactile roughness perception via non-invasive computer vision methods",
+    "authors": ["Jiyeon Park", "Junwoo Kim", "Jaewon Lim", "Jungyeon Kim", "Sang Ho Yoon", "Seungmoon Choi", "Jin-Tae Kim"],
+    "equalContribution": ["Jiyeon Park", "Junwoo Kim"],
+    "correspondingAuthors": ["Seungmoon Choi", "Jin-Tae Kim"],
+    "venue": "Extreme Mechanics Letters",
+    "venueShort": "EML",
+    "image": "assets/images/tactile-roughness.png",
+    "imageWidth": 1685,
+    "imageHeight": 689,
+    "imageAlt": "Experimental setup for 3D digital image correlation, grooved test surfaces, and fingertip strain maps during sliding",
+    "summary": "We use non-invasive computer vision to study how finger–surface interactions shape tactile roughness perception.",
+    "researchKeywords": ["Sensing", "Perception", "Contact Mechanics"],
+    "tags": ["Tactile perception", "Contact mechanics", "3D DIC"],
+    "citationKey": "Park26Roughness"
+  },
+  {
     "id": "J3",
     "slug": "vr-compliance",
     "bibtexFile": "data/bibtex/vr-compliance.bib",
