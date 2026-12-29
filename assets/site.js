@@ -158,6 +158,7 @@ window.addEventListener('hashchange', openCitationHash);
 
 document.querySelectorAll('[data-publication-browser]').forEach(browser => {
   const filters = [...browser.querySelectorAll('[data-filter]')];
+  const submittedCount = browser.querySelector('.archive-submitted-count');
   let filter = 'all';
   function matchesFilter(paper) {
     if (filter === 'submitted' || filter === 'writing' || filter === 'preparing') return paper.dataset.ongoing === 'true' && paper.dataset.status === filter;
@@ -184,7 +185,7 @@ document.querySelectorAll('[data-publication-browser]').forEach(browser => {
     });
     const category = filter === 'all' ? '' : `${filter} `;
     browser.querySelector('.archive-count').textContent = filter === 'submitted' ? `Submission · ${visibleCount} paper${visibleCount === 1 ? '' : 's'}` : filter === 'writing' || filter === 'preparing' ? 'Manuscripts in preparation' : `${count} accepted ${category}paper${count === 1 ? '' : 's'}`;
-    browser.querySelector('.archive-submitted-count').hidden = filter !== 'all';
+    if (submittedCount) submittedCount.hidden = filter !== 'all';
     browser.querySelector('.publication-empty').hidden = visibleCount !== 0;
   }
   function selectFilter(value) {

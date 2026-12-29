@@ -22,12 +22,13 @@ const ongoing = manuscripts.filter(p => p.ongoing);
 const acceptedPapers = [...papers, ...manuscripts.filter(p => !p.ongoing)]
   .sort((a, b) => b.year - a.year || paperDate(b).localeCompare(paperDate(a)));
 const submittedCount = ongoing.filter(p => p.status === 'Submitted').length;
+const submissionLabel = submittedCount ? `${submittedCount} submission${submittedCount === 1 ? '' : 's'}` : '';
 const writingCount = ongoing.filter(p => p.status === 'Writing').length;
 const preparingCount = ongoing.filter(p => p.status === 'Preparing').length;
 const conditionallyAcceptedCount = manuscripts.filter(p => p.reviewStage === 'Conditionally accepted').length;
 const ongoingCounts = [
   conditionallyAcceptedCount ? `${conditionallyAcceptedCount} conditionally accepted` : '',
-  submittedCount ? `${submittedCount} submission${submittedCount === 1 ? '' : 's'}` : '',
+  submissionLabel,
   preparingCount ? `${preparingCount} preparing` : '',
   writingCount ? `${writingCount} writing` : ''
 ].filter(Boolean).join(' · ');
@@ -236,9 +237,9 @@ function publicationFilters() {
         <button type="button" data-filter="first-author" aria-pressed="false">1st Author <span>${acceptedPapers.filter(isFirstAuthor).length}</span></button>
       </div>
     </div>
-    <div class="archive-tools"><p class="archive-count" role="status" aria-live="polite">${acceptedPapers.length} accepted papers</p><p class="archive-submitted-count">${submittedCount} submitted paper${submittedCount === 1 ? '' : 's'}</p></div>
+    <div class="archive-tools"><p class="archive-count" role="status" aria-live="polite">${acceptedPapers.length} accepted papers</p>${submittedCount ? `<p class="archive-submitted-count">${submittedCount} submitted paper${submittedCount === 1 ? '' : 's'}</p>` : ''}</div>
   </div><div class="filter-group secondary-filters js-only" role="group" aria-label="Ongoing research status" hidden>
-    <button type="button" data-filter="submitted" aria-pressed="false">Submission <span>${submittedCount}</span></button>
+    ${submittedCount ? `<button type="button" data-filter="submitted" aria-pressed="false">Submission <span>${submittedCount}</span></button>` : ''}
     ${writingCount ? `<button type="button" data-filter="writing" aria-pressed="false">Writing <span>${writingCount}</span></button>` : ''}
     ${preparingCount ? `<button type="button" data-filter="preparing" aria-pressed="false">Preparing <span>${preparingCount}</span></button>` : ''}
   </div><p class="publication-empty" role="status" hidden>No papers in this category.</p>`;
@@ -335,7 +336,7 @@ function researchUpdateList(updates, { timeline = false } = {}) {
 
 function publicationVenues() {
   const groups = [
-    ['Journals', ['IEEE TVCG', 'IEEE ToH']],
+    ['Journals', ['IEEE TVCG', 'IEEE ToH', 'EML']],
     ['Conferences', ["ACM UIST'26", "IEEE VR'27", "IEEE ISMAR'26", "IEEE WHC'23", "EuroHaptics'24"]]
   ];
   return groups.map(([label, venues]) => {
@@ -401,7 +402,8 @@ const patentRegions = Object.entries({ KR: 'KOREA', US: 'USA', CN: 'CHINA' }).ma
   const count = researchUpdates.patents.filter(patent => patent.jurisdictions.includes(code)).length;
   return `<span><span class="country-badge">${label}</span> <strong>${count}</strong></span>`;
 }).join('');
-const home = homeTemplate.replace('{{SCHOLAR_PROFILE}}', esc(scholarProfile)).replace('{{PROFILE_GALLERY}}', portraitGallery).replace('{{PROFILE_PHOTO}}', esc(portraits[0])).replace('{{PORTRAIT_CONTROLS}}', portraitControls()).replace('{{ONGOING_WORK}}', ongoingWork()).replace('{{ONGOING_COUNTS}}', ongoingCounts).replace('{{PUBLICATION_VENUES}}', publicationVenues()).replace('{{RESEARCH_UPDATES}}', researchTimeline()).replace('{{PUBLICATIONS}}', publicationGroups()).replace('{{PUBLICATION_FILTERS}}', publicationFilters()).replace('{{PAPER_COUNT}}', acceptedPapers.length).replaceAll('{{SUBMITTED_COUNT}}', submittedCount).replace('{{FIRST_AUTHOR_COUNT}}', firstAuthorCount).replace('{{CO_AUTHOR_COUNT}}', acceptedPapers.length - firstAuthorCount).replace('{{PATENT_REGIONS}}', patentRegions).replace('{{PATENT_COUNT}}', researchUpdates.patents.length).replace('{{YEAR}}', new Date().getFullYear());
+const submissionNote = submittedCount ? ` <small class="research-submitted-count">(+ ${submissionLabel})</small>` : '';
+const home = homeTemplate.replace('{{SCHOLAR_PROFILE}}', esc(scholarProfile)).replace('{{PROFILE_GALLERY}}', portraitGallery).replace('{{PROFILE_PHOTO}}', esc(portraits[0])).replace('{{PORTRAIT_CONTROLS}}', portraitControls()).replace('{{ONGOING_WORK}}', ongoingWork()).replace('{{ONGOING_COUNTS}}', ongoingCounts).replace('{{PUBLICATION_VENUES}}', publicationVenues()).replace('{{RESEARCH_UPDATES}}', researchTimeline()).replace('{{PUBLICATIONS}}', publicationGroups()).replace('{{PUBLICATION_FILTERS}}', publicationFilters()).replace('{{PAPER_COUNT}}', acceptedPapers.length).replace('{{SUBMISSION_NOTE}}', submissionNote).replace('{{FIRST_AUTHOR_COUNT}}', firstAuthorCount).replace('{{CO_AUTHOR_COUNT}}', acceptedPapers.length - firstAuthorCount).replace('{{PATENT_REGIONS}}', patentRegions).replace('{{PATENT_COUNT}}', researchUpdates.patents.length).replace('{{YEAR}}', new Date().getFullYear());
 await writePage(new URL('index.html', root), home.replace(/[ \t]+$/gm, ''));
 
 const archive = home.replace(/<title>.*?<\/title>/, '<title>Publications | Junwoo Kim</title>')

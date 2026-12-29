@@ -24,16 +24,15 @@
   },
   {
     "id": "W3",
-    "year": 2027,
+    "year": 2026,
     "type": "journal",
+    "newsSummary": "Our paper on finger contact dynamics and perception was accepted for publication in EML.",
     "topic": "Finger Contact Dynamics and Perception Analysis",
     "researchKeywords": ["Sensing", "Perception", "Contact Mechanics"],
     "authors": ["Anonymous"],
     "firstAuthor": true,
     "venue": "Extreme Mechanics Letters",
     "venueShort": "EML",
-    "venueDisplay": "Extreme Mechanics Letters",
-    "reviewStage": "Minor Revision",
-    "status": "Submitted"
+    "status": "Accepted"
   }
 ]

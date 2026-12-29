@@ -1,5 +1,10 @@
 {
   "paperDates": {
+    "W3": {
+      "date": "2026-12-29",
+      "label": "Dec 29, 2026",
+      "kind": "Accepted"
+    },
     "W1": {
       "date": "2026-12",
       "label": "Dec 2026",
@@ -101,6 +106,7 @@
     "ACM UIST'26": "https://uist.acm.org/2026/",
     "IEEE TVCG": "https://ieeexplore.ieee.org/xpl/aboutJournal.jsp?punumber=2945",
     "IEEE ToH": "https://ieeexplore.ieee.org/xpl/aboutJournal.jsp?punumber=4543165",
+    "EML": "https://www.sciencedirect.com/journal/extreme-mechanics-letters",
     "EuroHaptics'24": "https://eurohaptics.org/ehc2024/",
     "IEEE WHC'23": "https://2023.worldhaptics.org/",
     "HCI Korea 2023": "https://conference.hcikorea.org/hcik2023/programs/awarded_paper.asp",
