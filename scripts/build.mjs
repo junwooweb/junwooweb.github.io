@@ -97,11 +97,15 @@ function authors(p, linkScholar = false) {
   }).join(', ');
 }
 function contributionNote(p) {
-  if (p.correspondingAuthors?.length) {
-    const first = p.equalContribution?.length ? '<span class="equal-note">(<b>*</b>: 1st Author,</span> ' : '';
-    return ` <span class="author-roles">${first}<span class="equal-note">${first ? '' : '('}<b>†</b>: Corresponding Author)</span></span>`;
+  const role = (symbol, label, names) => names?.length
+    ? `<b>${symbol}</b>: ${label} Author${names.length > 1 ? 's' : ''}`
+    : '';
+  const first = role('*', '1st', p.equalContribution);
+  const corresponding = role('†', 'Corresponding', p.correspondingAuthors);
+  if (first && corresponding) {
+    return ` <span class="author-roles"><span class="equal-note">(${first},</span> <span class="equal-note">${corresponding})</span></span>`;
   }
-  return p.equalContribution?.length ? ' <span class="equal-note">(<b>*</b>: 1st Author)</span>' : '';
+  return first || corresponding ? ` <span class="equal-note">(${first || corresponding})</span>` : '';
 }
 
 function bibtex(p) {
