@@ -97,10 +97,11 @@ function authors(p, linkScholar = false) {
   }).join(', ');
 }
 function contributionNote(p) {
-  const notes = [];
-  if (p.equalContribution?.length) notes.push('<b>*</b> Equal contribution');
-  if (p.correspondingAuthors?.length) notes.push(`<b>†</b> Corresponding author${p.correspondingAuthors.length > 1 ? 's' : ''}`);
-  return notes.map(note => ` <span class="equal-note">(${note})</span>`).join('');
+  if (p.correspondingAuthors?.length) {
+    const first = p.equalContribution?.length ? '<span class="equal-note">(<b>*</b>: 1st Author,</span> ' : '';
+    return ` <span class="author-roles">${first}<span class="equal-note">${first ? '' : '('}<b>†</b>: Corresponding Author)</span></span>`;
+  }
+  return p.equalContribution?.length ? ' <span class="equal-note">(<b>*</b> Equal contribution)</span>' : '';
 }
 
 function bibtex(p) {
