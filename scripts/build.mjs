@@ -319,10 +319,9 @@ function updateMessage(update) {
 }
 
 function researchUpdateList(updates, { timeline = false } = {}) {
-  const monthYear = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
   return `<ol class="research-updates-list">${updates.map(update => {
     const date = timeline && update.date
-      ? `<time class="research-update-date" datetime="${esc(update.date)}">${monthYear.format(new Date(update.date)).toUpperCase()}</time>`
+      ? `<time class="research-update-date" datetime="${esc(update.date)}">${esc(update.date.slice(0, 7).replace('-', '.'))}</time>`
       : '';
     const sourceLink = timeline && update.category === 'Paper' && update.dateLink
       ? `<a class="news-source" href="${esc(update.dateLink)}" target="_blank" rel="noopener noreferrer" aria-label="Open paper: ${esc(update.title)}"><span class="material-symbols-outlined" aria-hidden="true">link</span></a>`
