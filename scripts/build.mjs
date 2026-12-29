@@ -101,7 +101,7 @@ function contributionNote(p) {
     const first = p.equalContribution?.length ? '<span class="equal-note">(<b>*</b>: 1st Author,</span> ' : '';
     return ` <span class="author-roles">${first}<span class="equal-note">${first ? '' : '('}<b>†</b>: Corresponding Author)</span></span>`;
   }
-  return p.equalContribution?.length ? ' <span class="equal-note">(<b>*</b> Equal contribution)</span>' : '';
+  return p.equalContribution?.length ? ' <span class="equal-note">(<b>*</b>: 1st Author)</span>' : '';
 }
 
 function bibtex(p) {
