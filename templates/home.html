@@ -32,8 +32,8 @@
         <div class="section-links">
             <a href="#about" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-about"/></svg>About Me</a>
             <a href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-research"/></svg>Research Topic</a>
-            <a href="#news"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-news"/></svg>News</a>
             <a href="#research-output"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-research-output"/></svg>Research Output</a>
+            <a href="#news"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-news"/></svg>News</a>
             <a href="#patents"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-patents"/></svg>Patents</a>
             <a href="#publications"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-publications"/></svg>Publications</a>
         </div>
@@ -42,7 +42,7 @@
 
     <div class="home-content">
     <!-- Profile -->
-    <section class="profile-section" id="about" aria-labelledby="profile-name">
+    <section class="profile-section" aria-labelledby="profile-name">
         <div class="profile-identity">
             {{PROFILE_GALLERY}}
             <h1 id="profile-name">Junwoo Kim</h1>
@@ -52,7 +52,7 @@
                         <a class="postech-name" href="https://www.postech.ac.kr/eng/" target="_blank" rel="noopener noreferrer" title="Pohang University of Science and Technology" aria-label="POSTECH, Pohang University of Science and Technology">POSTECH</a>
                         <span class="degree-dates"><time datetime="2021-09">2021.09</time>–<time datetime="2028-02">2028.02</time> (Expected)</span>
                     </p>
-                    <p class="degree-name">Ph.D. Student in <span>Computer Science &amp; Engineering</span></p>
+                    <p class="degree-name">Ph.D. Student in <abbr title="Computer Science &amp; Engineering">CSE</abbr></p>
                     <p class="education-lab">
                         <a href="https://interaction.postech.ac.kr/" target="_blank" rel="noopener noreferrer">Interaction Lab</a>
                         (<a href="https://choism.postech.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="Advisor, Prof. Seungmoon Choi">Prof. Seungmoon Choi</a>)
@@ -92,7 +92,7 @@
         </div>
 
         <section class="profile-introduction" aria-labelledby="profile-heading">
-            <div class="profile-about">
+            <div class="profile-about" id="about">
                 <h2 class="profile-subheading" id="profile-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g id="icon-about"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v2"/></g></svg> About Me</h2>
                 <p class="profile-bio bio-lead">
                     I design and build <strong>haptic systems and interactive applications</strong> for practical use.
@@ -133,14 +133,6 @@
         </section>
     </section>
 
-    <!-- News -->
-    <section class="research-updates" id="news" aria-labelledby="research-updates-heading">
-        <h2 class="section-title" id="research-updates-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g id="icon-news"><path d="M18 20.5H5a2 2 0 0 1-2-2V3.5h14v15a2 2 0 0 0 4 0V8h-4M6.5 8h7M6.5 12h7M6.5 16h4"/></g></svg> News</h2>
-        <div class="research-updates-scroll" tabindex="0" role="region" aria-labelledby="research-updates-heading">
-            {{RESEARCH_UPDATES}}
-        </div>
-    </section>
-
     <section class="research-output" id="research-output" aria-labelledby="research-output-heading">
         <h2 class="section-title" id="research-output-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g id="icon-research-output"><path d="M3 3v17h18M8 15v-4m5 4V5m5 10V8"/></g></svg> Research Output</h2>
         <div class="research-stats">
@@ -156,6 +148,14 @@
                 <div class="stat-breakdown">{{PATENT_REGIONS}}</div>
             </div>
             <dl class="publication-venues">{{PUBLICATION_VENUES}}</dl>
+        </div>
+    </section>
+
+    <!-- News -->
+    <section class="research-updates" id="news" aria-labelledby="research-updates-heading">
+        <h2 class="section-title" id="research-updates-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g id="icon-news"><path d="M18 20.5H5a2 2 0 0 1-2-2V3.5h14v15a2 2 0 0 0 4 0V8h-4M6.5 8h7M6.5 12h7M6.5 16h4"/></g></svg> News</h2>
+        <div class="research-updates-scroll" tabindex="0" role="region" aria-labelledby="research-updates-heading">
+            {{RESEARCH_UPDATES}}
         </div>
     </section>
 
