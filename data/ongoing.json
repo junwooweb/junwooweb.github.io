@@ -11,15 +11,5 @@
     "venueShort": "IEEE VR",
     "reviewStage": "Conditionally accepted",
     "status": "Accepted"
-  },
-  {
-    "id": "W2",
-    "year": 2027,
-    "type": "conference",
-    "topic": "4D Cinematic Experiences",
-    "researchKeywords": ["System", "Haptic Rendering", "VR"],
-    "authors": ["Anonymous"],
-    "firstAuthor": false,
-    "status": "Preparing"
   }
 ]

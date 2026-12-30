@@ -158,35 +158,25 @@ window.addEventListener('hashchange', openCitationHash);
 
 document.querySelectorAll('[data-publication-browser]').forEach(browser => {
   const filters = [...browser.querySelectorAll('[data-filter]')];
-  const submittedCount = browser.querySelector('.archive-submitted-count');
   let filter = 'all';
   function matchesFilter(paper) {
-    if (filter === 'submitted' || filter === 'writing' || filter === 'preparing') return paper.dataset.ongoing === 'true' && paper.dataset.status === filter;
-    if (paper.dataset.ongoing === 'true') return filter === 'all';
     if (filter === 'first-author') return paper.dataset.firstAuthor === 'true';
     return filter === 'all' || paper.dataset.type === filter;
   }
   function applyFilters() {
     let count = 0;
-    let visibleCount = 0;
-    const ongoingFilter = ['submitted', 'writing', 'preparing'].includes(filter);
     browser.querySelectorAll('.publication').forEach(paper => {
       paper.hidden = !matchesFilter(paper);
-      if (!paper.hidden) {
-        visibleCount++;
-        if (paper.dataset.ongoing !== 'true') count++;
-      }
+      if (!paper.hidden) count++;
     });
     browser.querySelectorAll('.publication-group').forEach(group => {
-      const visible = [...group.querySelectorAll('.publication')].filter(paper => !paper.hidden);
-      group.hidden = visible.length === 0;
-      const yearCount = ongoingFilter ? visible.length : visible.filter(paper => paper.dataset.ongoing !== 'true').length;
-      group.querySelector('[data-year-count]').textContent = `${yearCount} ${ongoingFilter ? filter : 'accepted'} ${yearCount === 1 ? 'paper' : 'papers'}`;
+      const yearCount = group.querySelectorAll('.publication:not([hidden])').length;
+      group.hidden = yearCount === 0;
+      group.querySelector('[data-year-count]').textContent = `${yearCount} accepted ${yearCount === 1 ? 'paper' : 'papers'}`;
     });
     const category = filter === 'all' ? '' : `${filter} `;
-    browser.querySelector('.archive-count').textContent = filter === 'submitted' ? `Submission · ${visibleCount} paper${visibleCount === 1 ? '' : 's'}` : filter === 'writing' || filter === 'preparing' ? 'Manuscripts in preparation' : `${count} accepted ${category}paper${count === 1 ? '' : 's'}`;
-    if (submittedCount) submittedCount.hidden = filter !== 'all';
-    browser.querySelector('.publication-empty').hidden = visibleCount !== 0;
+    browser.querySelector('.archive-count').textContent = `${count} accepted ${category}paper${count === 1 ? '' : 's'}`;
+    browser.querySelector('.publication-empty').hidden = count !== 0;
   }
   function selectFilter(value) {
     filter = value;
@@ -199,12 +189,11 @@ document.querySelectorAll('[data-publication-browser]').forEach(browser => {
   }));
   function revealHashTarget() {
     const hash = location.hash.slice(1);
-    const previousGroupStatus = { submission: 'submitted', writing: 'writing', preparing: 'preparing' }[hash];
-    const target = document.getElementById(hash) || (previousGroupStatus && browser.querySelector(`.publication[data-status="${previousGroupStatus}"]`));
+    const target = document.getElementById(hash);
     if (!target || !browser.contains(target)) return;
     const group = target.closest('.publication-group');
     const paper = target.closest('.publication') || (group?.hidden ? group.querySelector('.publication') : null);
-    if (paper?.hidden) selectFilter(paper.dataset.ongoing === 'true' ? paper.dataset.status : 'all');
+    if (paper?.hidden) selectFilter('all');
     if (group) {
       group.open = true;
       target.scrollIntoView({ block: 'start' });

@@ -17,14 +17,9 @@ const papers = JSON.parse(await readFile(new URL('data/publications.json', root)
 const researchUpdates = JSON.parse(await readFile(new URL('data/research-updates.json', root), 'utf8'));
 const paperDate = p => researchUpdates.paperDates[p.id]?.date || String(p.year);
 papers.sort((a, b) => b.year - a.year || paperDate(b).localeCompare(paperDate(a)));
-const manuscripts = JSON.parse(await readFile(new URL('data/ongoing.json', root), 'utf8')).map(p => ({ ...p, ongoing: p.status !== 'Accepted' }));
-const ongoing = manuscripts.filter(p => p.ongoing);
-const acceptedPapers = [...papers, ...manuscripts.filter(p => !p.ongoing)]
+const manuscripts = JSON.parse(await readFile(new URL('data/ongoing.json', root), 'utf8'));
+const acceptedPapers = [...papers, ...manuscripts.filter(p => p.status === 'Accepted')]
   .sort((a, b) => b.year - a.year || paperDate(b).localeCompare(paperDate(a)));
-const submittedCount = ongoing.filter(p => p.status === 'Submitted').length;
-const submissionLabel = submittedCount ? `${submittedCount} submission${submittedCount === 1 ? '' : 's'}` : '';
-const writingCount = ongoing.filter(p => p.status === 'Writing').length;
-const preparingCount = ongoing.filter(p => p.status === 'Preparing').length;
 const publisherBibtex = new Map(await Promise.all(papers.filter(p => p.bibtexFile).map(async p => [p.slug, (await readFile(new URL(p.bibtexFile, root), 'utf8')).trim()])));
 const isFirstAuthor = p => p.firstAuthor ?? (p.authors[0] === 'Junwoo Kim' || p.equalContribution?.includes('Junwoo Kim'));
 const release = 'https://github.com/junwooweb/junwooweb.github.io/releases/download/images/';
@@ -72,8 +67,7 @@ const publicationContext = p => [
   p.specialIssue ? `<p class="publication-issue">${esc(p.specialIssue)}</p>` : '',
   p.acceptanceRate ? `<p class="publication-acceptance">${acceptanceRateMarkup(p)}</p>` : ''
 ].join('');
-const statusLabel = p => p.status === 'Submitted' ? 'Submission' : p.status;
-const statusBadge = p => p.status && (p.slug || p.status !== 'Accepted') ? ` <span class="publication-status" data-status="${esc(p.status)}">${esc(statusLabel(p))}</span>` : '';
+const statusBadge = p => p.status ? ` <span class="publication-status" data-status="${esc(p.status)}">${esc(p.status)}</span>` : '';
 const researchKeywords = p => p.researchKeywords?.length
   ? `<ul class="pub-keywords" aria-label="Research fields and technologies">${p.researchKeywords.map(keyword => `<li>#${esc(keyword)}</li>`).join('')}</ul>`
   : '';
@@ -203,17 +197,14 @@ function publication(p, base = '') {
 }
 
 function manuscriptPublication(p) {
-  const submitted = p.status === 'Submitted';
-  const accepted = p.status === 'Accepted';
-  const description = accepted ? 'Manuscript accepted' : submitted ? 'Manuscript submitted' : 'Manuscript in preparation';
-  return `<article class="pub-item publication ongoing-publication" id="${p.id.toLowerCase()}" data-type="${p.type}" data-first-author="${isFirstAuthor(p)}" data-ongoing="${p.ongoing}" data-status="${p.status.toLowerCase()}">
-    <div class="pub-thumb manuscript-placeholder ${p.status.toLowerCase()}">
-      <span class="material-symbols-outlined" aria-hidden="true">${accepted ? 'check_circle' : submitted ? 'description' : 'edit_note'}</span>
-      <strong>${esc(statusLabel(p))}</strong>
-      <span>${description}</span>
+  return `<article class="pub-item publication" id="${p.id.toLowerCase()}" data-type="${p.type}" data-first-author="${Boolean(isFirstAuthor(p))}" data-status="accepted">
+    <div class="pub-thumb manuscript-placeholder accepted">
+      <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+      <strong>Accepted</strong>
+      <span>Manuscript accepted</span>
     </div>
     <div class="pub-main">
-      <div class="pub-venue"><span class="pub-venue-labels">${p.venue ? venueBadge(p) : ''}${submitted ? '' : statusBadge(p)}</span>${researchKeywords(p)}</div>
+      <div class="pub-venue"><span class="pub-venue-labels">${p.venue ? venueBadge(p) : ''}</span>${researchKeywords(p)}</div>
       ${p.topic ? '<p class="research-topic-label">Research topic</p>' : ''}
       <h3 class="pub-title">${esc(p.topic || 'Accepted paper')}</h3>
       <div class="pub-authors">${authors(p, true)}</div>
@@ -224,11 +215,10 @@ function manuscriptPublication(p) {
 }
 
 function publicationGroups() {
-  const publications = [...acceptedPapers, ...ongoing];
-  const years = [...new Set(publications.map(p => p.year))].sort((a, b) => b - a);
+  const years = [...new Set(acceptedPapers.map(p => p.year))];
   return years.map(year => {
-    const items = publications.filter(p => p.year === year);
-    const acceptedCount = items.filter(p => !p.ongoing).length;
+    const items = acceptedPapers.filter(p => p.year === year);
+    const acceptedCount = items.length;
     return `<details class="publication-group" id="year-${year}" open><summary><h2 class="pub-category">${year} <span class="pub-category-count" data-year-count>${acceptedCount} accepted ${acceptedCount === 1 ? 'paper' : 'papers'}</span></h2></summary><div class="publication-grid">${items.map(p => publication(p)).join('\n')}</div></details>`;
   }).join('\n');
 }
@@ -243,11 +233,7 @@ function publicationFilters() {
         <button type="button" data-filter="first-author" aria-pressed="false">1st Author <span>${acceptedPapers.filter(isFirstAuthor).length}</span></button>
       </div>
     </div>
-    <div class="archive-tools"><p class="archive-count" role="status" aria-live="polite">${acceptedPapers.length} accepted papers</p>${submittedCount ? `<p class="archive-submitted-count">${submittedCount} submitted paper${submittedCount === 1 ? '' : 's'}</p>` : ''}</div>
-  </div><div class="filter-group secondary-filters js-only" role="group" aria-label="Ongoing research status" hidden>
-    ${submittedCount ? `<button type="button" data-filter="submitted" aria-pressed="false">Submission <span>${submittedCount}</span></button>` : ''}
-    ${writingCount ? `<button type="button" data-filter="writing" aria-pressed="false">Writing <span>${writingCount}</span></button>` : ''}
-    ${preparingCount ? `<button type="button" data-filter="preparing" aria-pressed="false">Preparing <span>${preparingCount}</span></button>` : ''}
+    <p class="archive-count" role="status" aria-live="polite">${acceptedPapers.length} accepted papers</p>
   </div><p class="publication-empty" role="status" hidden>No papers in this category.</p>`;
 }
 
@@ -354,7 +340,7 @@ function researchTimeline() {
   return researchUpdateList(updates);
 }
 
-function layout({ title, description, content, base = '', page = '', active = 'home', metadata = '' }) {
+function layout({ title, description, content, base = '', page = '', metadata = '' }) {
   return `<!DOCTYPE html>
 <!-- Generated by scripts/build.mjs. Edit the templates or data/publications.json, then run npm run build. -->
 <html lang="en">
@@ -382,7 +368,7 @@ function layout({ title, description, content, base = '', page = '', active = 'h
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><nav class="nav-inner" aria-label="Main navigation">
     <a class="nav-logo" href="${base}index.html">Junwoo Kim</a>
-    <div class="nav-links"><a href="${base}index.html"${active === 'home' ? ' aria-current="page"' : ''}>Home</a><a href="${base}publications.html"${active === 'publications' ? ' aria-current="page"' : ''}>Publications</a></div>
+    <div class="nav-links"><a href="${base}index.html">Home</a></div>
   </nav></header>
   <main id="main" class="container">${content}</main>
   <footer class="site-footer"><div><a class="wordmark" href="${base}index.html">Junwoo Kim<span class="wordmark-dot">.</span></a><p>Haptics · Human–Computer Interaction · Multimodal AI</p></div><div class="footer-right"><a href="mailto:kjw8515@postech.ac.kr">kjw8515@postech.ac.kr</a><p>© ${new Date().getFullYear()} Junwoo Kim · Ph.D. Student in CSE, POSTECH</p></div></footer>
@@ -396,15 +382,13 @@ const patentRegions = Object.entries({ KR: 'KOREA', US: 'USA', CN: 'CHINA' }).ma
   const count = researchUpdates.patents.filter(patent => patent.jurisdictions.includes(code)).length;
   return `<span><span class="country-badge">${label}</span> <strong>${count}</strong></span>`;
 }).join('');
-const submissionNote = submittedCount ? ` <small class="research-submitted-count">(+ ${submissionLabel})</small>` : '';
-const home = homeTemplate.replace('{{SCHOLAR_PROFILE}}', esc(scholarProfile)).replace('{{PROFILE_GALLERY}}', portraitGallery).replace('{{PROFILE_PHOTO}}', esc(portraits[0])).replace('{{PORTRAIT_CONTROLS}}', portraitControls()).replace('{{PUBLICATION_VENUES}}', publicationVenues()).replace('{{RESEARCH_UPDATES}}', researchTimeline()).replace('{{PUBLICATIONS}}', publicationGroups()).replace('{{PUBLICATION_FILTERS}}', publicationFilters()).replace('{{PAPER_COUNT}}', acceptedPapers.length).replace('{{SUBMISSION_NOTE}}', submissionNote).replace('{{FIRST_AUTHOR_COUNT}}', firstAuthorCount).replace('{{CO_AUTHOR_COUNT}}', acceptedPapers.length - firstAuthorCount).replace('{{PATENT_REGIONS}}', patentRegions).replace('{{PATENT_COUNT}}', researchUpdates.patents.length).replace('{{YEAR}}', new Date().getFullYear());
+const home = homeTemplate.replace('{{SCHOLAR_PROFILE}}', esc(scholarProfile)).replace('{{PROFILE_GALLERY}}', portraitGallery).replace('{{PROFILE_PHOTO}}', esc(portraits[0])).replace('{{PORTRAIT_CONTROLS}}', portraitControls()).replace('{{PUBLICATION_VENUES}}', publicationVenues()).replace('{{RESEARCH_UPDATES}}', researchTimeline()).replace('{{PUBLICATIONS}}', publicationGroups()).replace('{{PUBLICATION_FILTERS}}', publicationFilters()).replace('{{PAPER_COUNT}}', acceptedPapers.length).replace('{{FIRST_AUTHOR_COUNT}}', firstAuthorCount).replace('{{CO_AUTHOR_COUNT}}', acceptedPapers.length - firstAuthorCount).replace('{{PATENT_REGIONS}}', patentRegions).replace('{{PATENT_COUNT}}', researchUpdates.patents.length).replace('{{YEAR}}', new Date().getFullYear());
 await writePage(new URL('index.html', root), home.replace(/[ \t]+$/gm, ''));
 
 const archive = home.replace(/<title>.*?<\/title>/, '<title>Publications | Junwoo Kim</title>')
   .replace('href="https://junwooweb.github.io/"', 'href="https://junwooweb.github.io/publications.html"')
   .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="Publications by Junwoo Kim, with paper links, project summaries, and copyable BibTeX citations.">')
   .replace('class="active" aria-current="page">Home', '>Home')
-  .replace('href="publications.html">Publications', 'href="publications.html" class="active" aria-current="page">Publications')
   .replace(/<main[\s\S]*?<\/main>/, `<main id="main" class="container archive-page" data-publication-browser>
   <h1 class="section-title"><span class="material-symbols-outlined" aria-hidden="true">article</span> Publications</h1>
   ${publicationFilters()}
@@ -430,7 +414,7 @@ for (const p of papers) {
   await mkdir(dir, { recursive:true });
   const publishedDate = p.status === 'Accepted' ? '' : onlinePublication(p)?.date || p.citationYear || p.year;
   const metadata = `<meta name="citation_title" content="${esc(p.title)}">${p.authors.map(a => `<meta name="citation_author" content="${esc(a)}">`).join('')}${publishedDate ? `<meta name="citation_publication_date" content="${publishedDate}">` : ''}${p.doi ? `<meta name="citation_doi" content="${p.doi}">` : ''}`;
-  await writePage(new URL('index.html', dir), layout({title:`${p.title} | Junwoo Kim`,description:p.summary,content,base,page:`projects/${p.slug}/`,active:'publications',metadata}));
+  await writePage(new URL('index.html', dir), layout({title:`${p.title} | Junwoo Kim`,description:p.summary,content,base,page:`projects/${p.slug}/`,metadata}));
   await writeFile(new URL(`citations/${p.slug}.bib`, root), `${bibtex(p)}\n`);
 }
 await writeFile(new URL('citations/all-publications.bib', root), papers.map(bibtex).join('\n\n') + '\n');

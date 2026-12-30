@@ -24,7 +24,6 @@
         <a href="index.html" class="nav-logo"><img src="assets/favicon.svg" alt="" width="30" height="30">Junwoo Kim</a>
         <div class="nav-menu">
             <a href="index.html" class="active" aria-current="page">Home</a>
-            <a href="publications.html">Publications</a>
         </div>
     </div>
 </nav>
@@ -50,20 +49,22 @@
         <div class="profile-identity">
             {{PROFILE_GALLERY}}
             <h1 id="profile-name">Junwoo Kim</h1>
-            <div class="profile-education" id="education" role="group" aria-label="Education">
-                <div class="current-degree" title="Sep 2021 – Feb 2028 (expected)">
-                    <p class="degree-name">Ph.D. Student · <abbr class="postech-name" title="Pohang University of Science and Technology">POSTECH</abbr></p>
+            <ul class="profile-education" id="education" aria-label="Education">
+                <li class="current-degree">
+                    <p class="degree-name">Ph.D. Student at <a class="postech-name" href="https://www.postech.ac.kr/eng/" target="_blank" rel="noopener noreferrer" title="Pohang University of Science and Technology" aria-label="POSTECH, Pohang University of Science and Technology">POSTECH</a></p>
                     <p>Computer Science &amp; Engineering</p>
                     <p class="education-lab">
                         <a href="https://interaction.postech.ac.kr/" target="_blank" rel="noopener noreferrer">Interaction Lab</a> ·
                         <a href="https://choism.postech.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="Advisor, Prof. Seungmoon Choi">Prof. Seungmoon Choi</a>
                     </p>
-                </div>
-                <div class="previous-degree" title="Mar 2014 – Aug 2021">
-                    <p class="degree-name">B.S. · <abbr title="Pusan National University">PNU</abbr></p>
-                    <p>Electronic Engineering</p>
-                </div>
-            </div>
+                    <p class="degree-dates"><time datetime="2021-09">2021.09</time> – <time datetime="2028-02">2028.02</time> (Expected)</p>
+                </li>
+                <li class="previous-degree">
+                    <p class="degree-name">B.S. in Electronic Engineering</p>
+                    <p>Pusan National University (<strong>PNU</strong>)</p>
+                    <p class="degree-dates"><time datetime="2014-03">2014.03</time> – <time datetime="2021-08">2021.08</time></p>
+                </li>
+            </ul>
             <div class="profile-links" role="group" aria-label="CV and contact links">
                 <a href="https://github.com/junwooweb/junwooweb.github.io/releases/download/images/cv.pdf?v=103f7c3eedde" target="_blank" rel="noopener noreferrer" class="cv-icon" aria-label="CV (PDF)" title="CV (PDF)">
                     <svg viewBox="0 0 28 30" fill="none" aria-hidden="true">
@@ -146,7 +147,7 @@
         <h2 class="section-title" id="research-output-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g id="icon-research-output"><path d="M3 3v17h18M8 15v-4m5 4V5m5 10V8"/></g></svg> Research Output</h2>
         <div class="research-stats">
             <div class="papers-stat">
-                <h3><a href="#publications"><strong>{{PAPER_COUNT}}</strong> Papers</a>{{SUBMISSION_NOTE}}</h3>
+                <h3><a href="#publications"><strong>{{PAPER_COUNT}}</strong> Papers</a></h3>
                 <div class="stat-breakdown">
                     <span><span class="author-badge first-author">1st author</span> <strong>{{FIRST_AUTHOR_COUNT}}</strong></span>
                     <span><span class="author-badge">Co-author</span> <strong>{{CO_AUTHOR_COUNT}}</strong></span>
