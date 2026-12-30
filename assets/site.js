@@ -185,7 +185,7 @@ document.querySelectorAll('[data-publication-browser]').forEach(browser => {
   }
   filters.forEach(button => button.addEventListener('click', () => {
     selectFilter(button.dataset.filter);
-    if (filter !== 'all') browser.querySelectorAll('.publication-group:not([hidden])').forEach(group => { group.open = true; });
+    browser.querySelectorAll('.publication-group:not([hidden])').forEach(group => { group.open = true; });
   }));
   function revealHashTarget() {
     const hash = location.hash.slice(1);

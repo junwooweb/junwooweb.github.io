@@ -26,8 +26,8 @@ body > nav .nav-inner {
 }
 .nav-logo { letter-spacing: -.035em; }
 .home-page {
-  --section-space: clamp(4rem, 6.8vw, 6.5rem);
-  --topic-space: clamp(3.5rem, 5vw, 4.75rem);
+  --section-space: clamp(5rem, 3rem + 6vw, 9rem);
+  --topic-space: clamp(4rem, 6vw, 5.25rem);
   --section-ink: rgb(0 0 0 / 88%);
   max-width: var(--home-width);
   display: grid;
@@ -39,19 +39,8 @@ body > nav .nav-inner {
 }
 .home-content { grid-area: 1 / 2; min-width: 0; }
 .home-content > section { margin: 0; }
-.home-content > section + section, .profile-group {
-  position: relative;
-  margin-top: var(--section-space);
-}
-.profile-group { --section-space: var(--topic-space); }
-/* Center each divider in the gap so the anchor still lands at the heading. */
-.home-content > section + section::before, .profile-group::before {
-  content: "";
-  position: absolute;
-  inset: calc(var(--section-space) / -2) 0 auto;
-  height: 1px;
-  background: var(--neutral-line);
-}
+.home-content > section + section { margin-top: var(--section-space); }
+.profile-group { margin-top: var(--topic-space); }
 .section-nav {
   position: sticky;
   top: calc(var(--masthead-height) + 2.25rem);
@@ -111,7 +100,7 @@ body > nav .nav-inner {
   display: flex;
   align-items: center;
   gap: .6rem;
-  margin: 0 0 1rem;
+  margin: 0 0 clamp(1rem, 1.5vw, 1.5rem);
   padding: 0;
   border: 0;
   color: var(--section-ink);
@@ -291,8 +280,9 @@ body > nav .nav-inner {
 .email-icon { --button-color: #16a34a; }
 .profile-links img { object-fit: contain; }
 .profile-introduction { min-width: 0; text-align: left; container-type: inline-size; }
-.profile-bio { margin: 0; color: #394b62; font-size: 1rem; line-height: 1.68; }
-.bio-lead { font-size: 1.11rem; margin-bottom: .5rem; color: #253953; line-height: 1.52; text-wrap: pretty; }
+.profile-bio { max-width: 86ch; margin: 0; color: #394b62; font-size: 1rem; line-height: 1.68; }
+.profile-bio + .profile-bio { margin-top: .9rem; }
+.bio-lead { font-size: 1.11rem; color: #253953; line-height: 1.52; text-wrap: pretty; }
 .profile-bio strong { color: #1b3b65; font-weight: 650; }
 #topic-label { font-size: clamp(1.28rem, 1.05rem + 1cqi, 1.5rem); }
 .profile-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
@@ -353,6 +343,7 @@ body > nav .nav-inner {
 .publication-group > summary::-webkit-details-marker { display: none; }
 .publication-group > summary .pub-category::before { content: ''; width: .45em; height: .45em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
 .publication-group[open] > summary .pub-category::before { transform: rotate(45deg); }
+.home-publications .publication-group[open] + .publication-group .pub-category { margin-top: clamp(3rem, 4.5vw, 4rem); }
 .venue-label { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem .65rem; padding: .35rem .75rem; border: 1px solid #253b55; border-radius: 8px; background: #253b55; color: #fff; font-size: .95rem; font-weight: 700; line-height: 1.5; }
 .venue-label small { padding-left: .65rem; border-left: 1px solid currentColor; font-size: .72rem; font-weight: 600; }
 .publication-issue, .publication-acceptance { margin: .3rem 0 0; font-size: .82rem; line-height: 1.65; color: #475569; }
@@ -421,6 +412,7 @@ body > nav .nav-inner {
 .patent-inventors { margin: .5rem 0 .1rem; }
 .patent-publication-note { margin: 0; color: #64748b; font-size: .88rem; }
 .publication-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.home-publications .publication-grid { row-gap: clamp(1.5rem, 2.25vw, 2.25rem); }
 .publication-grid .pub-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: stretch; gap: 1.15rem 1.75rem; padding: 1.4rem; margin: 0; min-width: 0; border-top: 3px solid var(--paper-border); box-shadow: 0 3px 14px #1e3a8a06; }
 .publication-grid .pub-venue { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0 0 .9rem; line-height: 1.55; font-style: normal; overflow-wrap: anywhere; text-wrap: pretty; }
 .pub-venue-labels { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
@@ -487,8 +479,7 @@ body:has(.portrait-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 49rem) {
   :root { --masthead-height: 3.6rem; }
-  .profile-section { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-  .profile-introduction { padding-top: 1.75rem; border-top: 1px solid var(--neutral-line); }
+  .profile-section { grid-template-columns: minmax(0, 1fr); gap: var(--topic-space); }
   .profile-gallery { width: clamp(10rem, 42vw, 12.5rem); }
   .section-nav { margin-bottom: 1.5rem; }
   .profile-identity h1 { margin-top: .9rem; font-size: 2rem; }
@@ -497,7 +488,6 @@ body:has(.portrait-dialog[open]) { overflow: hidden; }
   .bio-lead { font-size: 1.04rem; }
   #news .research-update { grid-template-columns: auto 1fr; gap: .45rem 1rem; }
   #news .research-update-content { grid-column: 1 / -1; }
-  .home-content .section-title, .profile-subheading, #topic-label { margin-bottom: .8rem; }
 }
 @media (max-width: 42rem) {
   html:has(.home-page) { scroll-padding-top: calc(var(--masthead-height) + 5.9rem); }
