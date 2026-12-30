@@ -8,8 +8,6 @@ html { scroll-padding-top: 5rem; }
   --masthead-height: 4.1rem;
   --home-width: 90rem;
   --home-inset: clamp(1rem, 3.6vw, 3.25rem);
-  --panel: rgb(0 0 0 / 4%);
-  --neutral-bg: rgb(0 0 0 / 5%);
   --neutral-line: rgb(0 0 0 / 10%);
   --neutral-text: rgb(0 0 0 / 64%);
   --neutral-accent: rgb(0 0 0 / 76%);
@@ -65,9 +63,8 @@ body > nav .nav-inner {
   overflow-y: auto;
   padding: 1rem .5rem .6rem;
   border: 0;
-  border-radius: 1.1rem;
-  background: var(--panel);
-  backdrop-filter: blur(18px);
+  background: transparent;
+  backdrop-filter: none;
 }
 .section-nav-title {
   display: block;
@@ -103,7 +100,6 @@ body > nav .nav-inner {
   stroke-linejoin: round;
 }
 .section-links a:not([aria-current]):hover {
-  background: var(--neutral-bg);
   color: var(--neutral-accent);
 }
 .section-links a[aria-current] {
@@ -452,11 +448,9 @@ body:has(.portrait-dialog[open]) { overflow: hidden; }
     width: auto;
     margin: 0 calc(-1 * var(--home-inset)) 2rem;
     padding: 0;
-    border-radius: 0;
     overflow: visible;
     max-height: none;
-    background: linear-gradient(var(--panel), var(--panel)), rgb(255 255 255 / 86%);
-    box-shadow: 0 2px 8px #18181c09;
+    background: #fff;
   }
   .section-nav-title { display: none; }
   .section-links {
