@@ -214,7 +214,7 @@ body > nav .nav-inner {
 /* Identity and research topics */
 .profile-section {
   display: grid;
-  grid-template-columns: clamp(16rem, 21.5vw, 19.75rem) minmax(0, 1fr);
+  grid-template-columns: clamp(16.5rem, 21.5vw, 19.75rem) minmax(0, 1fr);
   gap: clamp(1.8rem, 3.25vw, 3.5rem);
   align-items: start;
 }
@@ -233,7 +233,7 @@ body > nav .nav-inner {
 .profile-identity h1 { color: #14243d; font-size: clamp(2rem, 2.6vw, 2.4rem); margin: 1.1rem 0 .55rem; line-height: 1.15; letter-spacing: -.05em; }
 .profile-education {
   list-style: none;
-  width: 16.5rem;
+  width: 17.5rem;
   max-width: 100%;
   margin: 1rem auto 0;
   padding: 0;
@@ -254,11 +254,13 @@ body > nav .nav-inner {
   background: #3864a9;
 }
 .profile-education p { margin: .08rem 0; }
-.degree-name { display: flex; align-items: baseline; justify-content: space-between; font-size: .94rem; color: #223855; font-weight: 700; letter-spacing: -.02em; }
-.degree-dates { font-size: .78rem; font-variant-numeric: tabular-nums; color: #607089; }
+.degree-school { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: .4rem; }
+.degree-school a { font-size: .88rem; font-weight: 700; text-decoration: underline; text-underline-offset: .17em; }
+.degree-school a:hover { text-decoration-thickness: 2px; }
+.degree-name { font-size: .92rem; color: #223855; font-weight: 650; letter-spacing: -.02em; }
+.degree-name span { display: inline-block; }
+.degree-dates { font-size: .75rem; font-variant-numeric: tabular-nums; color: #607089; letter-spacing: -.02em; }
 .postech-name { color: var(--postech-color); }
-.degree-name a { font-size: .85rem; text-decoration: underline; text-underline-offset: .17em; }
-.degree-name a:hover { text-decoration-thickness: 2px; }
 .education-lab { font-size: .78rem; color: #365f96; font-weight: 500; }
 .education-lab a { white-space: nowrap; }
 .previous-degree { margin-top: .75rem; color: #5b6e85; }
@@ -468,7 +470,7 @@ body:has(.portrait-dialog[open]) { overflow: hidden; }
   .research-stats .publication-venues { grid-column: 1 / -1; padding: .85rem 0 0; border-left: 0; border-top: 1px solid #e5e5e7; }
 }
 @media (49rem < width <= 61rem) {
-  .profile-section { grid-template-columns: 15.75rem minmax(0, 1fr); gap: var(--topic-space) 1.75rem; align-items: center; container-type: inline-size; }
+  .profile-section { grid-template-columns: 16.5rem minmax(0, 1fr); gap: var(--topic-space) 1.75rem; align-items: center; container-type: inline-size; }
   .profile-gallery { width: 11rem; }
   .profile-introduction { display: contents; }
   .profile-group { grid-column: 1 / -1; margin: 0; }
