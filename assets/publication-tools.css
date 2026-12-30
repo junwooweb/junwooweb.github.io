@@ -102,11 +102,11 @@ body > nav .nav-inner {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.section-links a:not([aria-current]):hover, .filter-group button[aria-pressed="false"]:hover {
+.section-links a:not([aria-current]):hover {
   background: var(--neutral-bg);
   color: var(--neutral-accent);
 }
-.section-links a[aria-current], .filter-group button[aria-pressed="true"] {
+.section-links a[aria-current] {
   background: rgb(0 0 0 / 10%);
   color: rgb(0 0 0 / 92%);
   font-weight: 700;
@@ -126,15 +126,12 @@ body > nav .nav-inner {
 }
 .section-icon {
   flex: none;
-  width: 1.5em;
-  height: 1.5em;
-  padding: .29em;
-  border-radius: .45em;
-  color: var(--neutral-accent);
-  background: var(--neutral-bg);
+  width: 1.05em;
+  height: 1.05em;
 }
-.container.archive-page h2.section-title { padding-bottom: .65rem; border-bottom: 1px solid #dce1e6; }
-.container h2.section-title .material-symbols-outlined { color: #5d6d7c; font-size: 1.35rem; flex-shrink: 0; }
+.home-publications > .section-title, .archive-page > .section-title { color: var(--paper-ink); }
+.archive-page .section-title .material-symbols-outlined { color: inherit; font-size: 1.05em; }
+.patents-section > .section-title { color: var(--patent-ink); }
 
 /* News summary and timeline */
 .research-stats {
@@ -347,7 +344,7 @@ body > nav .nav-inner {
 .pub-authors { font-size: 1rem; line-height: 1.75; color: #334155; }
 .publication .pub-authors .me { color: #1e4f94; font-weight: 700; text-decoration: underline; text-underline-offset: .16em; }
 .pub-venue-full { margin-top: .45rem; color: #475569; font-size: .95rem; font-style: normal; line-height: 1.65; }
-.pub-category { font-size: 1.2rem; color: #29292e; }
+.pub-category { font-size: 1.2rem; color: var(--paper-ink); }
 .publication-group > summary { cursor: pointer; list-style: none; }
 .publication-group > summary::-webkit-details-marker { display: none; }
 .publication-group > summary .pub-category::before { content: ''; width: .45em; height: .45em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
@@ -357,7 +354,7 @@ body > nav .nav-inner {
 .publication-issue, .publication-acceptance { margin: .3rem 0 0; font-size: .82rem; line-height: 1.65; color: #475569; }
 .publication-issue { color: var(--paper-ink); font-weight: 600; }
 .pub-badge, .pub-badge.conf { font-size: .75rem; background: var(--paper-ink); }
-.pub-category-count { display: inline-flex; align-items: center; padding: .2rem .7rem; margin-left: .25rem; border-radius: 999px; background: #f2f2f4; color: #505057; font-size: .875rem; line-height: 1.5; font-weight: 600; text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.pub-category-count { display: inline-flex; align-items: center; padding: .2rem .7rem; margin-left: .25rem; border-radius: 999px; background: var(--paper-bg); color: var(--paper-ink); font-size: .875rem; line-height: 1.5; font-weight: 600; text-transform: none; letter-spacing: 0; white-space: nowrap; }
 .publication-status { display: inline-block; padding: 2px 8px; border: 1px solid #e2e8f0; border-radius: 5px; background: #f8fafc; color: #475569; font-size: .8rem; font-weight: 600; font-style: normal; white-space: nowrap; }
 .project-thumb::after { content: 'View Project'; }
 .publication-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
@@ -393,19 +390,29 @@ body > nav .nav-inner {
 .publication-links .copy-status, .citation-toolbar .copy-status { flex-basis: 100%; margin: 0; }
 .archive-page { max-width: 1200px; }
 .archive-toolbar { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
-.archive-count { margin: 0; color: #29292e; font-size: 1.3rem; font-weight: 750; line-height: 1.4; }
-.filter-group { display: grid; grid-template-columns: repeat(4, auto); gap: .2rem; padding: .28rem; border-radius: .9rem; background: var(--panel); }
-.filter-group button { font: 600 .9rem/1.5 'Inter', sans-serif; padding: .55rem .85rem; border: 0; border-radius: .65rem; background: transparent; color: var(--neutral-text); cursor: pointer; outline-offset: -3px; }
+.archive-count { margin: 0; color: var(--paper-ink); font-size: 1.3rem; font-weight: 750; line-height: 1.4; }
+.filter-group { display: grid; grid-template-columns: repeat(4, auto); gap: .2rem; padding: .28rem; border-radius: .9rem; background: var(--paper-bg); }
+.filter-group button { font: 600 .9rem/1.5 'Inter', sans-serif; padding: .55rem .85rem; border: 0; border-radius: .65rem; background: transparent; color: var(--paper-ink); cursor: pointer; outline-offset: -4px; outline-color: currentColor; }
+.filter-group button:hover { background: var(--paper-border); color: var(--paper-hover); }
+.filter-group button[aria-pressed="true"] { background: var(--paper-ink); color: #fff; font-weight: 700; }
 .filter-group span { margin-left: .35rem; }
 .publication-empty { padding: 2rem; border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-light); }
 .patents-section { margin-top: 2rem; }
 .patent-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; padding: 1.5rem; align-items: center; }
 .patent-applications { margin: 0; min-width: 0; }
-.patent-applications a { overflow-wrap: anywhere; }
+.patent-applications a { display: flex; align-items: baseline; gap: .5rem; width: fit-content; border-radius: 4px; overflow-wrap: anywhere; }
+.patent-applications .country-badge { flex: none; }
+.patent-applications a:focus-visible { outline: 2px solid var(--patent-ink); outline-offset: 2px; }
+.patent-applications a + a { margin-top: .3rem; }
+.patent-applications a > span:last-child { text-decoration: underline; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, var(--patent-ink) 40%, transparent); }
+.application-number { white-space: nowrap; }
+.patent-applications a:is(:hover, :focus-visible, :active) { color: var(--patent-ink); }
+.patent-applications a:is(:hover, :focus-visible, :active) .country-badge { background: var(--patent-ink); color: white; }
 .patent-pending { border-style: dashed; }
 .patent-pending .pub-title { margin-bottom: 0; }
 .patent-card .pub-badge { background: var(--patent-ink); }
 .patent-card { border-left: 4px solid var(--patent-ink); }
+.patent-card:is(:hover, :focus-within, :target) { border-color: var(--patent-ink); box-shadow: 0 3px 16px var(--patent-bg); }
 .patent-title-note { color: #64748b; font-size: .9rem; font-weight: 400; font-style: italic; }
 .patent-inventors { margin: .5rem 0 .1rem; }
 .patent-publication-note { margin: 0; color: #64748b; font-size: .88rem; }
