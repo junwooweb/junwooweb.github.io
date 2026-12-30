@@ -367,8 +367,7 @@ function layout({ title, description, content, base = '', page = '', metadata = 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><nav class="nav-inner" aria-label="Main navigation">
-    <a class="nav-logo" href="${base}index.html">Junwoo Kim</a>
-    <div class="nav-links"><a href="${base}index.html">Home</a></div>
+    <a class="nav-logo" href="${base}index.html" aria-label="Junwoo Kim, home">Junwoo Kim</a>
   </nav></header>
   <main id="main" class="container">${content}</main>
   <footer class="site-footer"><div><a class="wordmark" href="${base}index.html">Junwoo Kim<span class="wordmark-dot">.</span></a><p>Haptics · Human–Computer Interaction · Multimodal AI</p></div><div class="footer-right"><a href="mailto:kjw8515@postech.ac.kr">kjw8515@postech.ac.kr</a><p>© ${new Date().getFullYear()} Junwoo Kim · Ph.D. Student in CSE, POSTECH</p></div></footer>
@@ -388,7 +387,6 @@ await writePage(new URL('index.html', root), home.replace(/[ \t]+$/gm, ''));
 const archive = home.replace(/<title>.*?<\/title>/, '<title>Publications | Junwoo Kim</title>')
   .replace('href="https://junwooweb.github.io/"', 'href="https://junwooweb.github.io/publications.html"')
   .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="Publications by Junwoo Kim, with paper links, project summaries, and copyable BibTeX citations.">')
-  .replace('class="active" aria-current="page">Home', '>Home')
   .replace(/<main[\s\S]*?<\/main>/, `<main id="main" class="container archive-page" data-publication-browser>
   <h1 class="section-title"><span class="material-symbols-outlined" aria-hidden="true">article</span> Publications</h1>
   ${publicationFilters()}

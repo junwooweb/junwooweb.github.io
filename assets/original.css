@@ -19,8 +19,6 @@ nav { background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bot
 .nav-inner { max-width: 1000px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
 .nav-logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.5px; color: var(--text-main); }
 .nav-logo:hover { color: var(--accent); }
-.nav-menu a { margin-left: 2rem; font-size: 0.9rem; color: var(--text-light); font-weight: 600; }
-.nav-menu a:hover, .nav-menu a.active { color: var(--accent); }
 
 /* ── 컨테이너 ── */
 .container { max-width: 1500px; margin: 3.5rem auto; padding: 0 1.5rem; }

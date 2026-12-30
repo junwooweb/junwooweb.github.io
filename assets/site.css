@@ -40,9 +40,6 @@ img { max-width: 100%; }
 .nav-logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -.5px; color: var(--ink); white-space: nowrap; }
 .wordmark { font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: -.7px; }
 .wordmark-dot { padding-left: 2px; }
-.nav-links { display: flex; gap: 2rem; color: var(--muted); font-size: .9rem; font-weight: 600; }
-.nav-links a { position: relative; }
-.nav-links a[aria-current] { color: var(--accent); }
 .container { max-width: 1000px; margin: auto; }
 .profile { display: grid; grid-template-columns: 225px 1fr; gap: 64px; padding: 76px 0 66px; align-items: start; }
 .portrait-link { display: block; width: fit-content; overflow: hidden; background: #f1f5f9; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 24px #2563eb1f; cursor: zoom-in; }
@@ -272,7 +269,6 @@ body:has(.portrait-dialog[open]) { overflow: hidden; }
   .container { margin: 0 22px; }
   .nav-inner { padding: .9rem 1rem; gap: .75rem; }
   .wordmark { font-size: 17px; }
-  .nav-links { gap: .75rem; font-size: .8rem; }
   .profile { display: block; padding-top: 32px; }
   .portrait-column { margin-bottom: 26px; display: flex; align-items: end; gap: 20px; }
   .portrait { width: 130px; height: 130px; }
