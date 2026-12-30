@@ -21,7 +21,7 @@
 
 <nav aria-label="Main navigation">
     <div class="nav-inner">
-        <a href="index.html" class="nav-logo">Junwoo Kim</a>
+        <a href="index.html" class="nav-logo"><img src="assets/favicon.svg" alt="" width="30" height="30">Junwoo Kim</a>
         <div class="nav-menu">
             <a href="index.html" class="active" aria-current="page">Home</a>
             <a href="publications.html">Publications</a>
@@ -31,47 +31,82 @@
 
 <main class="container home-page" id="main">
 
-    <!-- Profile -->
-    <section class="profile-section" id="about" style="margin-bottom:2.5rem;">
-        {{PROFILE_GALLERY}}
+    <nav class="section-nav" aria-label="On this page">
+        <span class="section-nav-title">On this page</span>
+        <div class="section-links">
+            <a href="#about" aria-current="location">About Me</a>
+            <a href="#research">Research Topic</a>
+            <a href="#news">News</a>
+            <a href="#research-output">Research Output</a>
+            <a href="#patents">Patents</a>
+            <a href="#publications">Publications</a>
+        </div>
+    </nav>
+    <script src="assets/sections.js" defer></script>
 
-        <div class="profile-info">
-            <h1>Junwoo Kim</h1>
-            <div class="btn-group">
-                <a href="https://github.com/junwooweb/junwooweb.github.io/releases/download/images/cv.pdf?v=103f7c3eedde" target="_blank" rel="noopener noreferrer" class="btn" style="background:#b91c1c; color:#fff; border-color:#b91c1c;">
-                    <span class="material-symbols-outlined">picture_as_pdf</span> CV
+    <div class="home-content">
+    <!-- Profile -->
+    <section class="profile-section" id="about" aria-labelledby="profile-name">
+        <div class="profile-identity">
+            {{PROFILE_GALLERY}}
+            <h1 id="profile-name">Junwoo Kim</h1>
+            <div class="profile-education" id="education" role="group" aria-label="Education">
+                <p class="current-degree" title="Sep 2021 – Feb 2028 (expected)">Ph.D. Student · <abbr class="postech-name" title="Pohang University of Science and Technology">POSTECH</abbr></p>
+                <p>Computer Science &amp; Engineering</p>
+                <p class="education-lab">
+                    <a href="https://interaction.postech.ac.kr/" target="_blank" rel="noopener noreferrer">Interaction Lab</a> ·
+                    <a href="https://choism.postech.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="Advisor, Prof. Seungmoon Choi">Prof. Seungmoon Choi</a>
+                </p>
+                <p class="previous-degree" title="Mar 2014 – Aug 2021">B.S. in Electronic Engineering · <abbr title="Pusan National University">PNU</abbr></p>
+            </div>
+            <div class="profile-links" role="group" aria-label="CV and contact links">
+                <a href="https://github.com/junwooweb/junwooweb.github.io/releases/download/images/cv.pdf?v=103f7c3eedde" target="_blank" rel="noopener noreferrer" class="cv-icon" aria-label="CV (PDF)" title="CV (PDF)">
+                    <svg viewBox="0 0 28 30" fill="none" aria-hidden="true">
+                        <path d="M5.5 1h11L24 8.5V26a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V4a3 3 0 0 1 2.5-3Z" fill="currentColor"/>
+                        <path d="M16.5 1v5A2.5 2.5 0 0 0 19 8.5h5" fill="#fff" opacity=".64"/>
+                        <path d="M12 15a3.5 3.5 0 0 0-5.6 3v1a3.5 3.5 0 0 0 5.6 3m2-7.7 3 8.1 3-8.1" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                 </a>
-                <a href="{{SCHOLAR_PROFILE}}" target="_blank" rel="noopener noreferrer" class="btn" style="background:#1a73e8; color:#fff; border-color:#1a73e8;">
-                    <span class="material-symbols-outlined">school</span> Scholar
+                <a href="{{SCHOLAR_PROFILE}}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M12 2 0 11.5 12 21Z"/>
+                        <path fill="#2458BA" d="M12 2 24 11.5 12 21Z"/>
+                        <circle cx="12" cy="16" r="7" fill="#8AB4F8"/>
+                        <path fill="#BBD6FE" d="M5 16a7 7 0 0 1 14 0Z"/>
+                    </svg>
                 </a>
-                <a href="https://www.linkedin.com/in/junwoo95/" target="_blank" rel="noopener noreferrer" class="btn" style="background:#0a66c2; color:#fff; border-color:#0a66c2;">
-                    <img src="assets/images/linkedin-in-white.png" alt="" width="20" height="19"> LinkedIn
+                <a href="https://www.linkedin.com/in/junwoo95/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <img src="assets/images/linkedin-in-white.png" alt="" width="23" height="23">
                 </a>
-                <a href="mailto:kjw8515@postech.ac.kr" class="btn" style="background:#16a34a; color:#fff; border-color:#16a34a;">
-                    <span class="material-symbols-outlined">mail</span> Email
+                <a href="mailto:kjw8515@postech.ac.kr" aria-label="Email Junwoo Kim" title="kjw8515@postech.ac.kr" class="email-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6.5 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
+                    </svg>
                 </a>
             </div>
         </div>
 
         <section class="profile-introduction" aria-labelledby="profile-heading">
-            <h2 class="profile-subheading" id="profile-heading"><span class="material-symbols-outlined" aria-hidden="true">person</span> About Me</h2>
-            <p class="profile-bio bio-lead">
-                I design and build <strong>haptic systems and interactive applications</strong> for practical use.
-            </p>
-            <p class="profile-bio bio-detail">
-                My research in human–computer interaction integrates <strong>sensing, signal processing, and multimodal AI</strong> to connect physical measurements and audiovisual content with haptic feedback.
-                I develop pipelines that span <strong>haptic rendering, real-time system implementation, application integration, and validation</strong> through physical measurements and user studies.
-                Alongside this systems research, I investigate <strong>haptic perception</strong> to understand how people interpret tactile cues and to guide the design of effective, usable haptic experiences.
-            </p>
+            <div class="profile-about">
+                <h2 class="profile-subheading" id="profile-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v2"/></svg> About Me</h2>
+                <p class="profile-bio bio-lead">
+                    I design and build <strong>haptic systems and interactive applications</strong> for practical use.
+                </p>
+                <p class="profile-bio bio-detail">
+                    My research in human–computer interaction integrates <strong>sensing, signal processing, and multimodal AI</strong> to connect physical measurements and audiovisual content with haptic feedback.
+                    I develop pipelines that span <strong>haptic rendering, real-time system implementation, application integration, and validation</strong> through physical measurements and user studies.
+                    Alongside this systems research, I investigate <strong>haptic perception</strong> to understand how people interpret tactile cues and to guide the design of effective, usable haptic experiences.
+                </p>
+            </div>
             <section class="profile-group" id="research" aria-labelledby="topic-label">
-                <h3 id="topic-label">Research Topic</h3>
+                <h3 id="topic-label"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Research Topic</h3>
                 <ul class="profile-topics">
                     <li class="topic-generation">
-                        <h4>Haptic Generation</h4>
+                        <h4><svg class="topic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3m2-5v10M11 3v18m4-15v12m4-10v8m3-4h-1"/></svg><span>Haptic Generation</span></h4>
                         <span class="topic-keywords"><span>HCI</span> <span>AI</span> <span>System</span> <span>Haptic Rendering</span></span>
                     </li>
                     <li class="topic-rendering">
-                        <h4>Haptic<br>Perception/<wbr>Rendering</h4>
+                        <h4><svg class="topic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><span>Haptic Perception/<wbr>Rendering</span></h4>
                         <span class="topic-keywords"><span>XR/VR/AR</span> <span>Haptic Illusion Effect</span> <span>Haptic Feedback</span></span>
                     </li>
                     <!--
@@ -81,11 +116,11 @@
                     </li>
                     -->
                     <li class="topic-contact">
-                        <h4>Finger Contact</h4>
+                        <h4><svg class="topic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6a9 9 0 0 1 15 3M3 15l.3-4M7 20c1-2 1-6 1-9a4 4 0 0 1 8 0c0 4 .2 6-1.5 10M12 11c0 4-.3 8-1.5 11M20 13c0 2 0 3-.5 4"/></svg><span>Finger Contact</span></h4>
                         <span class="topic-keywords"><span>3D DIC</span> <span>Contact Dynamics</span> <span>Tactile Perception</span></span>
                     </li>
                     <li class="topic-devices">
-                        <h4>Wearable Device</h4>
+                        <h4><svg class="topic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="m8 5 1-3h6l1 3M8 19l1 3h6l1-3M8 12h2l1-2 2 4 1-2h2"/></svg><span>Wearable Device</span></h4>
                         <span class="topic-keywords"><span>HCI</span> <span>Sensing</span> <span>Input Device</span> <span>Interaction</span></span>
                     </li>
                 </ul>
@@ -93,53 +128,33 @@
         </section>
     </section>
 
-    <div class="research-overview">
-        <section class="profile-education" id="education" aria-labelledby="education-heading">
-            <h2 class="section-title" id="education-heading"><span class="material-symbols-outlined" aria-hidden="true">school</span> Education</h2>
-            <div class="education-current">
-                <div class="education-meta"><span class="current-label">Current</span><span class="education-period">2021.09~2028.02(Expected)</span></div>
-                <h3 class="education-degree">Ph.D. Student <span>in Computer Science &amp; Engineering</span></h3>
-                <p class="education-institution">Pohang University of Science and Technology (<strong class="postech-name">POSTECH</strong>), South Korea</p>
-                <p class="education-lab">
-                    <a href="https://interaction.postech.ac.kr/" target="_blank" rel="noopener noreferrer">Interaction Lab</a>
-                    <span>· Advisor: Prof. <a class="advisor-link" href="https://choism.postech.ac.kr/" target="_blank" rel="noopener noreferrer">Seungmoon Choi</a></span>
-                </p>
-            </div>
-            <div class="education-previous">
-                <div class="education-meta"><span class="graduated-label">Graduated</span><span class="education-period">2014.03~2021.08</span></div>
-                <h3 class="education-degree">B.S. in Electronic Engineering</h3>
-                <p class="education-institution">Pusan National University (<strong>PNU</strong>), South Korea</p>
-            </div>
-        </section>
-
-    <section class="research-output" aria-labelledby="research-output-heading">
-    <h2 class="section-title" id="research-output-heading"><span class="material-symbols-outlined" aria-hidden="true">bar_chart</span> Research Output</h2>
-
-    <!-- Stats -->
-    <div class="research-stats">
-        <div class="research-stat papers-stat">
-            <div class="stat-summary">
-                <h3 class="research-stat-label">Papers</h3>
-                <div class="research-stat-value">{{PAPER_COUNT}}{{SUBMISSION_NOTE}}</div>
-            </div>
-            <div class="stat-details">
-                <dl class="publication-venues">
-                    <div class="author-totals">
-                        <dt>1st author</dt>
-                        <dd><strong>{{FIRST_AUTHOR_COUNT}}</strong><span><span class="research-update-role">Co-author</span> <strong>{{CO_AUTHOR_COUNT}}</strong></span></dd>
-                    </div>
-                    {{PUBLICATION_VENUES}}
-                </dl>
-            </div>
+    <!-- News -->
+    <section class="research-updates" id="news" aria-labelledby="research-updates-heading">
+        <div class="research-updates-header">
+            <h2 class="section-title" id="research-updates-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20.5H5a2 2 0 0 1-2-2V3.5h14v15a2 2 0 0 0 4 0V8h-4M6.5 8h7M6.5 12h7M6.5 16h4"/></svg> News</h2>
+            <span class="research-updates-hint" id="research-updates-hint">Scroll for earlier updates</span>
         </div>
-        <div class="research-stat patents-stat">
-            <div class="stat-summary">
-                <h3 class="research-stat-label">Patents</h3>
-                <div class="research-stat-value">{{PATENT_COUNT}}</div>
-            </div>
-            <div class="stat-details"><div class="stat-breakdown">{{PATENT_REGIONS}}</div></div>
+        <div class="research-updates-scroll" tabindex="0" role="region" aria-labelledby="research-updates-heading" aria-describedby="research-updates-hint">
+            {{RESEARCH_UPDATES}}
         </div>
-    </div>
+    </section>
+
+    <section class="research-output" id="research-output" aria-labelledby="research-output-heading">
+        <h2 class="section-title" id="research-output-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v17h18M8 15v-4m5 4V5m5 10V8"/></svg> Research Output</h2>
+        <div class="research-stats">
+            <div class="papers-stat">
+                <h3><a href="#publications"><strong>{{PAPER_COUNT}}</strong> Papers</a>{{SUBMISSION_NOTE}}</h3>
+                <div class="stat-breakdown">
+                    <span><strong>{{FIRST_AUTHOR_COUNT}}</strong> 1st author</span>
+                    <span><strong>{{CO_AUTHOR_COUNT}}</strong> Co-author</span>
+                </div>
+            </div>
+            <div class="patents-stat">
+                <h3><a href="#patents"><strong>{{PATENT_COUNT}}</strong> Patents</a></h3>
+                <div class="stat-breakdown">{{PATENT_REGIONS}}</div>
+            </div>
+            <dl class="publication-venues">{{PUBLICATION_VENUES}}</dl>
+        </div>
     </section>
 
     <!-- Doctoral Research -->
@@ -206,30 +221,9 @@
     </section>
     -->
 
-    <!-- Ongoing Work -->
-    <section class="research-updates ongoing-work" aria-labelledby="ongoing-work-heading">
-        <div class="research-updates-header">
-            <h2 class="section-title" id="ongoing-work-heading"><span class="material-symbols-outlined" aria-hidden="true">pending_actions</span> Ongoing Work</h2>
-            <span class="research-updates-count">{{ONGOING_COUNTS}}</span>
-        </div>
-        {{ONGOING_WORK}}
-    </section>
-
-    <!-- News -->
-    <section class="research-updates" id="news" aria-labelledby="research-updates-heading">
-        <div class="research-updates-header">
-            <h2 class="section-title" id="research-updates-heading"><span class="material-symbols-outlined" aria-hidden="true">newspaper</span> News</h2>
-            <span class="research-updates-hint" id="research-updates-hint">Scroll for earlier updates</span>
-        </div>
-        <div class="research-updates-scroll" tabindex="0" role="region" aria-labelledby="research-updates-heading" aria-describedby="research-updates-hint">
-            {{RESEARCH_UPDATES}}
-        </div>
-    </section>
-    </div>
-
     <!-- Patents -->
     <section class="pub-section patents-section" id="patents">
-        <h2 class="section-title"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> Patents</h2>
+        <h2 class="section-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Zm.5 3h5m-4 2h3"/></svg> Patents</h2>
 
         <article class="pub-item patent-card patent-pending" id="p2">
             <div class="patent-title-column">
@@ -268,11 +262,12 @@
 
     <!-- Publications -->
     <section class="pub-section home-publications" id="publications" data-publication-browser>
-        <h2 class="section-title"><span class="material-symbols-outlined" aria-hidden="true">article</span> Publications</h2>
+        <h2 class="section-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 12h8m-8 4h6"/></svg> Publications</h2>
         {{PUBLICATION_FILTERS}}
         {{PUBLICATIONS}}
     </section>
 
+    </div>
 </main>
 
 <footer style="text-align:center; padding: 3rem 0; color:#94a3b8; font-size:0.83rem; border-top:1px solid #f1f5f9; margin-top:4rem; background:#fafbfd;">

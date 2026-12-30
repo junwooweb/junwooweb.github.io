@@ -25,13 +25,6 @@ const submittedCount = ongoing.filter(p => p.status === 'Submitted').length;
 const submissionLabel = submittedCount ? `${submittedCount} submission${submittedCount === 1 ? '' : 's'}` : '';
 const writingCount = ongoing.filter(p => p.status === 'Writing').length;
 const preparingCount = ongoing.filter(p => p.status === 'Preparing').length;
-const conditionallyAcceptedCount = manuscripts.filter(p => p.reviewStage === 'Conditionally accepted').length;
-const ongoingCounts = [
-  conditionallyAcceptedCount ? `${conditionallyAcceptedCount} conditionally accepted` : '',
-  submissionLabel,
-  preparingCount ? `${preparingCount} preparing` : '',
-  writingCount ? `${writingCount} writing` : ''
-].filter(Boolean).join(' · ');
 const publisherBibtex = new Map(await Promise.all(papers.filter(p => p.bibtexFile).map(async p => [p.slug, (await readFile(new URL(p.bibtexFile, root), 'utf8')).trim()])));
 const isFirstAuthor = p => p.firstAuthor ?? (p.authors[0] === 'Junwoo Kim' || p.equalContribution?.includes('Junwoo Kim'));
 const release = 'https://github.com/junwooweb/junwooweb.github.io/releases/download/images/';
@@ -261,10 +254,7 @@ function publicationFilters() {
 function paperUpdate(p) {
   const venue = venueLabel(p);
   const dateInfo = researchUpdates.paperDates[p.id];
-  const ongoingSummary = p.status === 'Submitted' ? `Submitted to ${venue}` : p.status;
-  const summary = p.newsSummary || (p.ongoing
-    ? ongoingSummary
-    : `“${p.title}” was accepted ${p.type === 'conference' ? 'to' : 'for publication in'} ${venue}.`);
+  const summary = p.newsSummary || `“${p.title}” was accepted ${p.type === 'conference' ? 'to' : 'for publication in'} ${venue}.`;
   return {
     ...dateInfo,
     dateLink: dateInfo?.linkToPaper === false ? null : p.paper || (p.doi ? `https://doi.org/${p.doi}` : null),
@@ -274,8 +264,6 @@ function paperUpdate(p) {
     category: 'Paper',
     type: p.type,
     title: p.title || p.topic,
-    topic: p.ongoing ? p.topic : null,
-    reviewStage: p.reviewStage,
     summary,
     firstAuthor: Boolean(isFirstAuthor(p)),
     year: p.year
@@ -285,10 +273,6 @@ function paperUpdate(p) {
 function updateMessage(update) {
   const { summary, venue, id } = update;
   const url = researchUpdates.venueLinks[venue];
-  if (update.category === 'Paper' && update.topic) {
-    const stage = update.reviewStage ? ` <strong>(${esc(update.reviewStage)})</strong>` : '';
-    return `<a class="research-update-link" href="#${esc(id.toLowerCase())}">${esc(summary)}${stage}.</a>`;
-  }
   if (update.category === 'Patent') {
     const label = `“${esc(update.title)}”`;
     const link = update.source ? external(update.source, label, 'news-paper') : `<a class="news-paper" href="#${esc(id.toLowerCase())}">${label}</a>`;
@@ -320,14 +304,14 @@ function updateMessage(update) {
 
 const timelineDate = update => String(update.date || update.year || '');
 
-function researchUpdateList(updates, { timeline = false } = {}) {
+function researchUpdateList(updates) {
   return `<ol class="research-updates-list">${updates.map((update, index) => {
-    const startsYear = timeline && index > 0 &&
+    const startsYear = index > 0 &&
       timelineDate(update).slice(0, 4) !== timelineDate(updates[index - 1]).slice(0, 4);
-    const date = timeline && update.date
+    const date = update.date
       ? `<time class="research-update-date" datetime="${esc(update.date)}">${esc(update.date.slice(0, 7).replace('-', '.'))}</time>`
       : '';
-    const sourceLink = timeline && update.category === 'Paper' && update.dateLink
+    const sourceLink = update.category === 'Paper' && update.dateLink
       ? `<a class="news-source" href="${esc(update.dateLink)}" target="_blank" rel="noopener noreferrer" aria-label="Open paper: ${esc(update.title)}"><span class="material-symbols-outlined" aria-hidden="true">link</span></a>`
       : '';
     const type = update.type || update.category.toLowerCase();
@@ -336,15 +320,13 @@ function researchUpdateList(updates, { timeline = false } = {}) {
     const roleBadge = update.category === 'Paper'
       ? `<span class="research-update-role" title="${update.firstAuthor ? 'First author' : 'Co-author'}">${update.firstAuthor ? '1st' : 'Co'}</span> `
       : '';
-    const typeLabel = { conference: 'Conference', journal: 'Journal', award: 'Recognition', patent: 'Application' }[type];
     return `<li class="research-update${startsYear ? ' year-start' : ''}" data-update-id="${esc(update.id)}" data-update-category="${update.category.toLowerCase()}" data-update-type="${type}" data-first-author="${Boolean(update.firstAuthor)}">
       ${date}
       <div class="research-update-category">
-        <span>${timeline && update.type === 'travel' ? 'Support' : update.category}</span>${timeline ? roleBadge : ''}${typeLabel && !timeline ? `<small>${typeLabel}</small>` : ''}
+        <span>${update.type === 'travel' ? 'Support' : update.category}</span>${roleBadge}
       </div>
       <div class="research-update-content">
-        <p><span class="update-markers">${iconMarkup}${!timeline && roleBadge ? ' ' + roleBadge : ''}</span> <span>${updateMessage(update)}${sourceLink}</span></p>
-        ${update.topic ? `<p class="research-update-topic">${esc(update.topic)}</p>` : ''}
+        <p><span class="update-markers">${iconMarkup}</span> <span>${updateMessage(update)}${sourceLink}</span></p>
       </div>
     </li>`;
   }).join('\n')}</ol>`;
@@ -369,11 +351,7 @@ function researchTimeline() {
   const updates = [...travel, ...acceptedPapers.map(paperUpdate), ...researchUpdates.awards.map(a => ({ ...a, category: 'Award' })), ...researchUpdates.patents.map(p => ({ ...p, category: 'Patent' }))]
     // ISO dates sort newest first, with partial dates after dated entries in the same period.
     .sort((a, b) => timelineDate(b).localeCompare(timelineDate(a)));
-  return researchUpdateList(updates, { timeline: true });
-}
-
-function ongoingWork() {
-  return researchUpdateList(manuscripts.filter(p => p.ongoing || p.reviewStage).map(paperUpdate));
+  return researchUpdateList(updates);
 }
 
 function layout({ title, description, content, base = '', page = '', active = 'home', metadata = '' }) {
@@ -419,7 +397,7 @@ const patentRegions = Object.entries({ KR: 'KOREA', US: 'USA', CN: 'CHINA' }).ma
   return `<span><span class="country-badge">${label}</span> <strong>${count}</strong></span>`;
 }).join('');
 const submissionNote = submittedCount ? ` <small class="research-submitted-count">(+ ${submissionLabel})</small>` : '';
-const home = homeTemplate.replace('{{SCHOLAR_PROFILE}}', esc(scholarProfile)).replace('{{PROFILE_GALLERY}}', portraitGallery).replace('{{PROFILE_PHOTO}}', esc(portraits[0])).replace('{{PORTRAIT_CONTROLS}}', portraitControls()).replace('{{ONGOING_WORK}}', ongoingWork()).replace('{{ONGOING_COUNTS}}', ongoingCounts).replace('{{PUBLICATION_VENUES}}', publicationVenues()).replace('{{RESEARCH_UPDATES}}', researchTimeline()).replace('{{PUBLICATIONS}}', publicationGroups()).replace('{{PUBLICATION_FILTERS}}', publicationFilters()).replace('{{PAPER_COUNT}}', acceptedPapers.length).replace('{{SUBMISSION_NOTE}}', submissionNote).replace('{{FIRST_AUTHOR_COUNT}}', firstAuthorCount).replace('{{CO_AUTHOR_COUNT}}', acceptedPapers.length - firstAuthorCount).replace('{{PATENT_REGIONS}}', patentRegions).replace('{{PATENT_COUNT}}', researchUpdates.patents.length).replace('{{YEAR}}', new Date().getFullYear());
+const home = homeTemplate.replace('{{SCHOLAR_PROFILE}}', esc(scholarProfile)).replace('{{PROFILE_GALLERY}}', portraitGallery).replace('{{PROFILE_PHOTO}}', esc(portraits[0])).replace('{{PORTRAIT_CONTROLS}}', portraitControls()).replace('{{PUBLICATION_VENUES}}', publicationVenues()).replace('{{RESEARCH_UPDATES}}', researchTimeline()).replace('{{PUBLICATIONS}}', publicationGroups()).replace('{{PUBLICATION_FILTERS}}', publicationFilters()).replace('{{PAPER_COUNT}}', acceptedPapers.length).replace('{{SUBMISSION_NOTE}}', submissionNote).replace('{{FIRST_AUTHOR_COUNT}}', firstAuthorCount).replace('{{CO_AUTHOR_COUNT}}', acceptedPapers.length - firstAuthorCount).replace('{{PATENT_REGIONS}}', patentRegions).replace('{{PATENT_COUNT}}', researchUpdates.patents.length).replace('{{YEAR}}', new Date().getFullYear());
 await writePage(new URL('index.html', root), home.replace(/[ \t]+$/gm, ''));
 
 const archive = home.replace(/<title>.*?<\/title>/, '<title>Publications | Junwoo Kim</title>')
