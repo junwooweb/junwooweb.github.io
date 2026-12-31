@@ -97,7 +97,9 @@ function contributionNote(p) {
 
 function bibtex(p) {
   if (publisherBibtex.has(p.slug)) {
-    let exported = publisherBibtex.get(p.slug).replace(/^(@\w+\s*\{)[^,]+,/, (_, prefix) => `${prefix}${p.citationKey},`);
+    const original = publisherBibtex.get(p.slug);
+    if (p.preservePublisherBibtex) return original;
+    let exported = original.replace(/^(@\w+\s*\{)[^,]+,/, (_, prefix) => `${prefix}${p.citationKey},`);
     // Publisher exports store abstract and keywords on individual lines.
     exported = exported.replace(/^[ \t]*(?:abstract|keywords)\s*=.*\r?\n/gim, '');
     // Springer may use the DOI as its key without a separate DOI field.
@@ -266,9 +268,10 @@ function updateMessage(update) {
   }
   if (update.category === 'Paper' && update.project) {
     const titleLink = `<a class="news-paper" href="${esc(update.project)}">“${esc(update.title)}”</a>`;
-    const accepted = update.type === 'conference' ? 'accepted to' : 'accepted for publication in';
+    const action = update.type === 'conference' ? 'accepted to'
+      : update.kind === 'Published' ? 'published in' : 'accepted for publication in';
     const venueText = url ? external(url, esc(venue), 'news-venue') : esc(venue);
-    return `The ${update.type === 'conference' ? 'conference' : 'journal'} paper ${titleLink} was ${accepted} ${venueText}.`;
+    return `The ${update.type === 'conference' ? 'conference' : 'journal'} paper ${titleLink} was ${action} ${venueText}.`;
   }
   if (update.category === 'Paper' && url && summary.includes(venue)) {
     const at = summary.indexOf(venue);
@@ -336,7 +339,8 @@ function researchTimeline() {
   }));
   const updates = [...travel, ...acceptedPapers.map(paperUpdate), ...researchUpdates.awards.map(a => ({ ...a, category: 'Award' })), ...researchUpdates.patents.map(p => ({ ...p, category: 'Patent' }))]
     // ISO dates sort newest first, with partial dates after dated entries in the same period.
-    .sort((a, b) => timelineDate(b).localeCompare(timelineDate(a)));
+    .sort((a, b) => timelineDate(b).localeCompare(timelineDate(a))
+      || (b.acceptedDate || '').localeCompare(a.acceptedDate || ''));
   return researchUpdateList(updates);
 }
 
