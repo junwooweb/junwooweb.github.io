@@ -156,6 +156,33 @@ body > nav .nav-inner {
 .publication-venues a.news-venue { color: #37373e; font-weight: 550; white-space: nowrap; }
 .publication-venues a.news-venue, .education-lab a { text-decoration: underline; text-underline-offset: .18em; text-decoration-color: color-mix(in srgb, currentColor 50%, white); }
 .publication-venues a.news-venue:hover, .education-lab a:hover { color: #194a99; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.conference-resources, .conference-links, .conference-links a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.conference-resources { gap: .25rem .75rem; color: #475569; font-size: .85rem; font-weight: 600; }
+.conference-links { gap: .25rem .55rem; }
+.conference-links a {
+  gap: .35rem;
+  min-height: 2rem;
+  padding: 0 .35rem;
+  border-radius: .4rem;
+  color: var(--paper-ink);
+  white-space: nowrap;
+}
+.conference-links .conference-pdf { color: #af3434; }
+.conference-links svg { width: 1.2rem; height: 1.2rem; }
+.conference-links a:hover, .conference-links a:focus-visible { background: color-mix(in srgb, currentColor 8%, transparent); }
+.venue-resources { grid-column: 1 / -1; }
+.venue-resources .conference-resources { font-size: .78rem; font-weight: 500; }
+.venue-resources .conference-links { gap: .25rem; }
+.venue-resources a { justify-content: center; width: 2rem; padding: 0; }
+.venue-resources a span { display: none; }
+@media (width > 34rem) {
+  .venue-resources, .venue-resources .conference-resources { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+  .venue-resources .conference-links { grid-area: 1 / 1; justify-content: center; }
+}
 
 #news .research-update-content { font-size: .95rem; line-height: 1.55; }
 .research-updates-scroll {
@@ -394,7 +421,7 @@ body > nav .nav-inner {
 .copy-check { font-size: 1em; font-weight: 800; line-height: 1; }
 .publication-links .copy-status, .citation-toolbar .copy-status { flex-basis: 100%; margin: 0; }
 .archive-page { max-width: 1200px; }
-.archive-toolbar { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.archive-toolbar { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: .6rem; }
 .archive-count { margin: 0; color: var(--paper-ink); font-size: 1.3rem; font-weight: 750; line-height: 1.4; }
 .filter-group { display: grid; grid-template-columns: repeat(4, auto); gap: .2rem; padding: .28rem; border-radius: .9rem; background: var(--paper-bg); }
 .filter-group button { font: 600 .9rem/1.5 'Inter', sans-serif; padding: .55rem .85rem; border: 0; border-radius: .65rem; background: transparent; color: var(--paper-ink); cursor: pointer; outline-offset: -4px; outline-color: currentColor; }

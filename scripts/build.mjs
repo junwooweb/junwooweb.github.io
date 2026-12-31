@@ -24,7 +24,9 @@ const publisherBibtex = new Map(await Promise.all(papers.filter(p => p.bibtexFil
 const isFirstAuthor = p => p.firstAuthor ?? (p.authors[0] === 'Junwoo Kim' || p.equalContribution?.includes('Junwoo Kim'));
 const release = 'https://github.com/junwooweb/junwooweb.github.io/releases/download/images/';
 const site = 'https://junwooweb.github.io/';
-const scholarProfile = 'https://scholar.google.com/citations?user=HhAuvvgAAAAJ&hl=ko';
+const scholars = JSON.parse(await readFile(new URL('data/scholar.json', root), 'utf8'));
+const profileUrl = id => `https://scholar.google.com/citations?user=${id}&hl=ko`;
+const scholarProfile = profileUrl(scholars['Junwoo Kim'].id);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const external = (url, label, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 const imageUrl = (p, base = '') => `${base}${p.image}`;
@@ -74,10 +76,21 @@ const researchKeywords = p => p.researchKeywords?.length
 const paperButton = (p, cls = 'paper-link') => p.paper
   ? `<a class="${cls}" href="${esc(p.paper)}" target="_blank" rel="noopener noreferrer">Paper</a>`
   : `<button class="${cls}" type="button" disabled title="Paper link is not yet available">Paper</button>`;
+function scholarLink(name) {
+  if (name === 'Anonymous') return esc(name);
+  const { id, coauthor } = scholars[name] || {};
+  // Narrow the search to a known collaborator when no profile has been verified.
+  const query = [name, coauthor].filter(Boolean).map(author => `author:"${author}"`).join(' ');
+  const url = id ? profileUrl(id) : `https://scholar.google.com/scholar?hl=ko&q=${encodeURIComponent(query)}`;
+  const hint = id ? 'Google Scholar profile' : 'Search publications on Google Scholar';
+  const cls = name === 'Junwoo Kim' ? 'me' : 'coauthor';
+  return `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${hint}" aria-label="${esc(name)} — ${hint}">${esc(name)}</a>`;
+}
+
 function authors(p, linkScholar = false) {
   return p.authors.map(name => {
-    let label = esc(name);
-    if (name === 'Junwoo Kim') label = linkScholar ? external(scholarProfile, label, 'me') : `<strong>${label}</strong>`;
+    let label = linkScholar ? scholarLink(name) : esc(name);
+    if (!linkScholar && name === 'Junwoo Kim') label = `<strong>${label}</strong>`;
     if (p.equalContribution?.includes(name)) label += '<sup class="contribution-marker">*</sup>';
     if (p.correspondingAuthors?.includes(name)) label += '<sup class="contribution-marker">†</sup>';
     return label;
@@ -225,6 +238,24 @@ function publicationGroups() {
   }).join('\n');
 }
 
+function conferenceResources() {
+  const gist = 'https://gist.github.com/Pusnow/6eb933355b5cb8d31ef1abcb3c3e1206';
+  const pdf = 'https://www.kiise.or.kr/TopConferences/data/SW분야우수학술대회목록_2026.pdf#page=12';
+  return `<span class="conference-resources">
+    <span>Top CS Conferences</span>
+    <span class="conference-links">
+      <a href="${gist}" target="_blank" rel="noopener noreferrer" title="CS 분야 우수학술대회 목록 · GitHub Gist" aria-label="GitHub Gist — Top CS conferences">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="conference-pdf" href="${pdf}" target="_blank" rel="noopener noreferrer" title="한국정보과학회 2026 · CG &amp; HCI · 12쪽" aria-label="KIISE 2026 PDF — CG &amp; HCI, page 12">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V2h10l5 5v15H5v-2M15 2v5h5"/><path d="M2 19v-6h2a1.6 1.6 0 0 1 0 3.2H2M8 13v6h1.5a3 3 0 0 0 0-6H8m7 6v-6h3.3M15 16h2.6"/></svg>
+        <span>KIISE · CG &amp; HCI (p. 12)</span>
+      </a>
+    </span>
+  </span>`;
+}
+
 function publicationFilters() {
   return `<div class="archive-toolbar">
     <div class="filter-controls js-only" hidden>
@@ -236,7 +267,9 @@ function publicationFilters() {
       </div>
     </div>
     <p class="archive-count" role="status" aria-live="polite">${acceptedPapers.length} accepted papers</p>
-  </div><p class="publication-empty" role="status" hidden>No papers in this category.</p>`;
+  </div>
+  ${conferenceResources()}
+  <p class="publication-empty" role="status" hidden>No papers in this category.</p>`;
 }
 
 function paperUpdate(p) {
@@ -328,7 +361,8 @@ function publicationVenues() {
   ];
   return groups.map(([label, venues]) => {
     const links = venues.map(key => external(researchUpdates.venueLinks[key], esc(key.replace(/'\d{2}$/, '')), 'news-venue'));
-    return `<div><dt>${label}</dt><dd>${links.join(' · ')}</dd></div>`;
+    const resources = label === 'Conferences' ? `<dd class="venue-resources">${conferenceResources()}</dd>` : '';
+    return `<div><dt>${label}</dt><dd>${links.join(' · ')}</dd>${resources}</div>`;
   }).join('');
 }
 
