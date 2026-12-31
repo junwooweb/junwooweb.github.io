@@ -214,13 +214,12 @@ function manuscriptPublication(p) {
   </article>`;
 }
 
-function publicationGroups({ expandedYears = Infinity } = {}) {
+function publicationGroups() {
   const years = [...new Set(acceptedPapers.map(p => p.year))];
-  return years.map((year, index) => {
+  return years.map(year => {
     const items = acceptedPapers.filter(p => p.year === year);
     const acceptedCount = items.length;
-    const open = index < expandedYears ? ' open' : '';
-    return `<details class="publication-group" id="year-${year}"${open}><summary><h2 class="pub-category">${year} <span class="pub-category-count" data-year-count>${acceptedCount} accepted ${acceptedCount === 1 ? 'paper' : 'papers'}</span></h2></summary><div class="publication-grid">${items.map(p => publication(p)).join('\n')}</div></details>`;
+    return `<details class="publication-group" id="year-${year}" open><summary><h2 class="pub-category">${year} <span class="pub-category-count" data-year-count>${acceptedCount} accepted ${acceptedCount === 1 ? 'paper' : 'papers'}</span></h2></summary><div class="publication-grid">${items.map(p => publication(p)).join('\n')}</div></details>`;
   }).join('\n');
 }
 
@@ -382,7 +381,7 @@ const patentRegions = Object.entries({ KR: 'KOREA', US: 'USA', CN: 'CHINA' }).ma
   const count = researchUpdates.patents.filter(patent => patent.jurisdictions.includes(code)).length;
   return `<span><span class="country-badge">${label}</span> <strong>${count}</strong></span>`;
 }).join('');
-const home = homeTemplate.replace('{{SCHOLAR_PROFILE}}', esc(scholarProfile)).replace('{{PROFILE_GALLERY}}', portraitGallery).replace('{{PROFILE_PHOTO}}', esc(portraits[0])).replace('{{PORTRAIT_CONTROLS}}', portraitControls()).replace('{{PUBLICATION_VENUES}}', publicationVenues()).replace('{{RESEARCH_UPDATES}}', researchTimeline()).replace('{{PUBLICATIONS}}', publicationGroups({ expandedYears: 2 })).replace('{{PUBLICATION_FILTERS}}', publicationFilters()).replace('{{PAPER_COUNT}}', acceptedPapers.length).replace('{{FIRST_AUTHOR_COUNT}}', firstAuthorCount).replace('{{CO_AUTHOR_COUNT}}', acceptedPapers.length - firstAuthorCount).replace('{{PATENT_REGIONS}}', patentRegions).replace('{{PATENT_COUNT}}', researchUpdates.patents.length).replace('{{YEAR}}', new Date().getFullYear());
+const home = homeTemplate.replace('{{SCHOLAR_PROFILE}}', esc(scholarProfile)).replace('{{PROFILE_GALLERY}}', portraitGallery).replace('{{PROFILE_PHOTO}}', esc(portraits[0])).replace('{{PORTRAIT_CONTROLS}}', portraitControls()).replace('{{PUBLICATION_VENUES}}', publicationVenues()).replace('{{RESEARCH_UPDATES}}', researchTimeline()).replace('{{PUBLICATIONS}}', publicationGroups()).replace('{{PUBLICATION_FILTERS}}', publicationFilters()).replace('{{PAPER_COUNT}}', acceptedPapers.length).replace('{{FIRST_AUTHOR_COUNT}}', firstAuthorCount).replace('{{CO_AUTHOR_COUNT}}', acceptedPapers.length - firstAuthorCount).replace('{{PATENT_REGIONS}}', patentRegions).replace('{{PATENT_COUNT}}', researchUpdates.patents.length).replace('{{YEAR}}', new Date().getFullYear());
 await writePage(new URL('index.html', root), home.replace(/[ \t]+$/gm, ''));
 
 const archive = home.replace(/<title>.*?<\/title>/, '<title>Publications | Junwoo Kim</title>')
