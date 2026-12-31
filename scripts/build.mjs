@@ -242,9 +242,9 @@ function conferenceResources() {
   const gist = 'https://gist.github.com/Pusnow/6eb933355b5cb8d31ef1abcb3c3e1206';
   const pdf = 'https://www.kiise.or.kr/TopConferences/data/SW분야우수학술대회목록_2026.pdf#page=12';
   return `<span class="conference-resources">
-    <span>Top CS Conferences (used in Korea)</span>
-    <span class="conference-links" role="group" aria-label="CS Conference Rankings (Korea)">
-      <a href="${gist}" target="_blank" rel="noopener noreferrer" title="CS 분야 우수학술대회 목록 · GitHub Gist" aria-label="GitHub Gist — Top CS conferences">
+    <span>CS Conference Rankings (used in Korea)</span>
+    <span class="conference-links" role="group" aria-label="CS Conference Rankings (used in Korea)">
+      <a href="${gist}" target="_blank" rel="noopener noreferrer" title="CS 분야 우수학술대회 목록 · GitHub Gist" aria-label="GitHub Gist — CS Conference Rankings (used in Korea)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
       </a>
       <a class="conference-pdf" href="${pdf}" target="_blank" rel="noopener noreferrer" title="한국정보과학회 2026 · CG &amp; HCI · 12쪽" aria-label="KIISE 2026 PDF — CG &amp; HCI, page 12">
