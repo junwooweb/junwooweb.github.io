@@ -156,17 +156,18 @@ body > nav .nav-inner {
 .publication-venues a.news-venue { color: #37373e; font-weight: 550; white-space: nowrap; }
 .publication-venues a.news-venue, .education-lab a { text-decoration: underline; text-underline-offset: .18em; text-decoration-color: color-mix(in srgb, currentColor 50%, white); }
 .publication-venues a.news-venue:hover, .education-lab a:hover { color: #194a99; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
-.publication-venues .venue-resources {
-  grid-column: 1 / -1;
+.publication-venues .venue-resources { grid-column: 1 / -1; }
+.conference-resources {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: .15rem .45rem;
+  gap: .45rem;
   color: #475569;
   font-size: .78rem;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
 }
-.conference-links { display: flex; width: fit-content; gap: .25rem; }
+.conference-links { display: flex; flex: none; gap: .25rem; }
 .conference-links a {
   display: grid;
   place-items: center;
@@ -177,7 +178,7 @@ body > nav .nav-inner {
 }
 .conference-links .conference-pdf { color: #af3434; }
 .conference-links svg { width: 1.2rem; height: 1.2rem; }
-.archive-toolbar + .conference-links svg { width: 1.4rem; height: 1.4rem; }
+.archive-toolbar + .conference-resources svg { width: 1.4rem; height: 1.4rem; }
 .conference-links a:hover, .conference-links a:focus-visible { background: color-mix(in srgb, currentColor 8%, transparent); }
 
 #news .research-update-content { font-size: .95rem; line-height: 1.55; }
