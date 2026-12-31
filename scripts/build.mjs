@@ -241,18 +241,13 @@ function publicationGroups() {
 function conferenceResources() {
   const gist = 'https://gist.github.com/Pusnow/6eb933355b5cb8d31ef1abcb3c3e1206';
   const pdf = 'https://www.kiise.or.kr/TopConferences/data/SW분야우수학술대회목록_2026.pdf#page=12';
-  return `<span class="conference-resources">
-    <span>Top CS Conferences</span>
-    <span class="conference-links">
+  return `<span class="conference-links" role="group" aria-label="CS Conference Rankings (Korea)">
       <a href="${gist}" target="_blank" rel="noopener noreferrer" title="CS 분야 우수학술대회 목록 · GitHub Gist" aria-label="GitHub Gist — Top CS conferences">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
-        <span>GitHub</span>
       </a>
       <a class="conference-pdf" href="${pdf}" target="_blank" rel="noopener noreferrer" title="한국정보과학회 2026 · CG &amp; HCI · 12쪽" aria-label="KIISE 2026 PDF — CG &amp; HCI, page 12">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V2h10l5 5v15H5v-2M15 2v5h5"/><path d="M2 19v-6h2a1.6 1.6 0 0 1 0 3.2H2M8 13v6h1.5a3 3 0 0 0 0-6H8m7 6v-6h3.3M15 16h2.6"/></svg>
-        <span>KIISE · CG &amp; HCI (p. 12)</span>
       </a>
-    </span>
   </span>`;
 }
 
@@ -361,7 +356,7 @@ function publicationVenues() {
   ];
   return groups.map(([label, venues]) => {
     const links = venues.map(key => external(researchUpdates.venueLinks[key], esc(key.replace(/'\d{2}$/, '')), 'news-venue'));
-    const resources = label === 'Conferences' ? `<dd class="venue-resources">${conferenceResources()}</dd>` : '';
+    const resources = label === 'Conferences' ? `<dd class="venue-resources">Top CS Conferences${conferenceResources()}</dd>` : '';
     return `<div><dt>${label}</dt><dd>${links.join(' · ')}</dd>${resources}</div>`;
   }).join('');
 }
