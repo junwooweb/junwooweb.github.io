@@ -5,7 +5,7 @@
     "slug": "tactile-roughness",
     "bibtexFile": "data/bibtex/tactile-roughness.bib",
     "bibtexSourceLabel": "ScienceDirect · BibTeX",
-    "preservePublisherBibtex": true,
+    "preservePublisherFields": true,
     "year": 2026,
     "type": "journal",
     "title": "Non-invasive full-field measurement of finger–surface mechanics underlying tactile roughness perception",
@@ -26,7 +26,7 @@
     "abstract": "Understanding how surface geometry translates into distributed fingerpad mechanics is important for establishing the mechanical basis of tactile roughness perception. Conventional force measurements characterize the bulk response of finger–surface interactions but cannot resolve the spatially heterogeneous deformation within the contact region. Here, fingerpad mechanics are investigated during passive sliding over ridge-groove surfaces with systematically varied groove widths using psychophysical testing, force measurement, and refractive index-matched three-dimensional digital image correlation (3D-DIC), which enables full-field analysis of skin deformation through the textured surface. Perceived roughness increases with groove width before approaching saturation, accompanied by increasingly pronounced tangential force fluctuations and decreasing dominant frequencies. Full-field measurements reveal progressively deeper fingerpad penetration, localized tangential deformation, and spatially heterogeneous strain fields as groove width increases. A deformation-based metric derived from the tangential skin displacement closely follows the perceptual transition from growth to saturation while retaining spatial information inaccessible from bulk force measurements. These results demonstrate that force measurements characterize the global mechanics of finger–surface interactions, whereas full-field skin deformation resolves the distributed mechanical response associated with tactile perception. This full-field mechanics framework provides a quantitative basis for linking surface geometry, fingerpad mechanics, and tactile roughness.",
     "researchKeywords": ["Sensing", "Perception", "Contact Mechanics"],
     "tags": ["Tactile perception", "Contact mechanics", "3D DIC"],
-    "citationKey": "PARK2026102567"
+    "citationKey": "Park2026FingerMechanics"
   },
   {
     "id": "J3",

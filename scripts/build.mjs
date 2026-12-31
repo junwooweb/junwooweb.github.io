@@ -98,8 +98,8 @@ function contributionNote(p) {
 function bibtex(p) {
   if (publisherBibtex.has(p.slug)) {
     const original = publisherBibtex.get(p.slug);
-    if (p.preservePublisherBibtex) return original;
     let exported = original.replace(/^(@\w+\s*\{)[^,]+,/, (_, prefix) => `${prefix}${p.citationKey},`);
+    if (p.preservePublisherFields) return exported;
     // Publisher exports store abstract and keywords on individual lines.
     exported = exported.replace(/^[ \t]*(?:abstract|keywords)\s*=.*\r?\n/gim, '');
     // Springer may use the DOI as its key without a separate DOI field.
