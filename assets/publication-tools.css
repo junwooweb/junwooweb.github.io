@@ -160,25 +160,30 @@ body > nav .nav-inner {
 .conference-resources {
   display: flex;
   align-items: center;
-  gap: .45rem;
-  color: #475569;
+  width: fit-content;
+  max-width: 100%;
+  gap: .35rem;
+  padding: .1rem .2rem .1rem .65rem;
+  border: 1px solid #e5e8ed;
+  border-radius: .5rem;
+  background: #f8f9fb;
+  color: #596575;
   font-size: .78rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.45;
   text-wrap: balance;
 }
-.conference-links { display: flex; flex: none; gap: .25rem; }
+.conference-links { display: flex; flex: none; }
 .conference-links a {
   display: grid;
   place-items: center;
   width: 2rem;
   height: 2rem;
   border-radius: .4rem;
-  color: var(--paper-ink);
+  color: #526b87;
 }
-.conference-links .conference-pdf { color: #af3434; }
-.conference-links svg { width: 1.2rem; height: 1.2rem; }
-.archive-toolbar + .conference-resources svg { width: 1.4rem; height: 1.4rem; }
+.conference-links .conference-pdf { color: #a04d50; }
+.conference-links svg { width: 1.125rem; height: 1.125rem; }
 .conference-links a:hover, .conference-links a:focus-visible { background: color-mix(in srgb, currentColor 8%, transparent); }
 
 #news .research-update-content { font-size: .95rem; line-height: 1.55; }
@@ -554,6 +559,7 @@ body:has(.portrait-dialog[open]) { overflow: hidden; }
   .stat-breakdown > span { display: flex; justify-content: space-between; }
   .publication-venues { grid-template-columns: 1fr; gap: 0; }
   .publication-venues > div + div dt { margin-top: .45rem; }
+  .publication-venues .venue-resources { margin-top: .4rem; }
 }
 @media (max-width: 768px) {
   /* Match the original stacked mobile intent, overriding its column-specific rule. */
