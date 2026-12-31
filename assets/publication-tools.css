@@ -163,9 +163,11 @@ body > nav .nav-inner {
   width: fit-content;
   max-width: 100%;
   gap: .35rem;
-  padding: .1rem .2rem .1rem .65rem;
+}
+.conference-resources > span:first-child {
+  padding: .22rem .55rem;
   border: 1px solid #e5e8ed;
-  border-radius: .5rem;
+  border-radius: .4rem;
   background: #f8f9fb;
   color: #596575;
   font-size: .78rem;
